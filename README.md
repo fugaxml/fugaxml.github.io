@@ -1,7 +1,7 @@
 # FugaxML documentation site
 
 The website of [FugaxML](https://github.com/joseEnrique/fugaxml), built with
-MkDocs and published on GitHub Pages by `.github/workflows/pages.yml`.
+[Zensical](https://zensical.org) from `mkdocs.yml` and published on GitHub Pages by `.github/workflows/pages.yml`.
 
 The documentation is written in the fugaxml repository, next to the code.
 `docs/` and `mkdocs.yml` here are a copy made by `sync.py`; do not edit them
@@ -18,5 +18,5 @@ To preview it:
 
 ```bash
 pip install -r requirements.txt
-mkdocs serve
+zensical serve
 ```

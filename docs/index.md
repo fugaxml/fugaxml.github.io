@@ -36,6 +36,16 @@ plots. From Rust: `cargo add fugaxml`.
 | If you want to | Read |
 |---|---|
 | Train and evaluate a first model | [Quick start](quick-start.md) |
+| Classify | [Binary](getting-started/binary-classification.md) and [multiclass](getting-started/multiclass-classification.md) classification |
+| Predict a number | [Regression](getting-started/regression.md) |
+| Handle data that changes | [Concept drift](getting-started/concept-drift.md) |
+| Find unusual instances | [Anomaly detection](getting-started/anomaly-detection.md) |
+| Group instances | [Clustering](getting-started/clustering.md) |
+| Read your own data | [Reading data](recipes/reading-data.md) |
+| Measure a model | [Evaluating models](recipes/model-evaluation.md) |
+| Keep a trained model | [Saving and loading](recipes/saving-loading.md) |
+| Let the library pick the model | [Choosing a model automatically](recipes/model-selection.md) |
+| Go as fast as possible | [Whole arrays at once](recipes/numpy-arrays.md) |
 | See which algorithms exist | [What's included](included.md) |
 | Use it from Python or NumPy | [Python usage](python.md) |
 | Use it from Rust | [Rust usage](rust.md) |

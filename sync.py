@@ -7,7 +7,8 @@ this site is a copy arranged for reading. Run this after the documentation
 changes, then commit. What it does:
 
 - the README is cut at its `##` sections into the pages of SECTIONS below;
-- the guides and the design decisions are copied as they are;
+- the guides, the design decisions and the example pages of docs/examples
+  are copied as they are;
 - every dated report is copied, and one page lists them all (reports are
   not in the menu);
 - links between copied pages stay inside the site, links to anything else
@@ -37,26 +38,31 @@ SECTIONS = {
     "about.md": ("Acknowledgements and licence", ["Acknowledgements", "License"]),
 }
 COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": "docs/foundation-custom-models.md",
-          "foundation-tabular.md": "docs/foundation-tabular.md",
-          "decisions.md": "docs/DECISIONS.md"}
+          "foundation-tabular.md": "docs/foundation-tabular.md", "decisions.md": "docs/DECISIONS.md"}
+# The example pages of docs/examples (written with their real output by its run.py), by menu section.
+TUTORIALS = ["binary-classification", "multiclass-classification", "regression", "concept-drift", "anomaly-detection", "clustering"]
+RECIPES = ["reading-data", "model-evaluation", "saving-loading", "model-selection", "numpy-arrays"]
+COPIED.update({f"getting-started/{name}.md": f"docs/examples/{name}.md" for name in TUTORIALS})
+COPIED.update({f"recipes/{name}.md": f"docs/examples/{name}.md" for name in RECIPES})
 NAV = """nav:
-  - Home: index.md
-  - Getting started:
-      - Quick start: quick-start.md
-      - What's included: included.md
-  - User guide:
-      - Python usage: python.md
-      - Rust usage: rust.md
-      - Building from source: building.md
+  - Introduction:
+      - index.md
+      - quick-start.md
+      - Getting started:
+""" + "".join(f"          - getting-started/{name}.md\n" for name in TUTORIALS) + """      - included.md
+  - Recipes:
+""" + "".join(f"      - recipes/{name}.md\n" for name in RECIPES) + """      - python.md
+      - rust.md
   - Foundation models:
-      - Guide: foundation.md
-      - Using your own model: foundation-custom-models.md
-      - Tabular models: foundation-tabular.md
+      - foundation.md
+      - foundation-custom-models.md
+      - foundation-tabular.md
   - Benchmarks: benchmarks.md
   - Project:
-      - Design decisions: decisions.md
-      - Reports: reports/index.md
-      - Acknowledgements and licence: about.md
+      - building.md
+      - decisions.md
+      - reports.md
+      - about.md
 """
 NEXT = """
 ## Where to go next
@@ -64,6 +70,16 @@ NEXT = """
 | If you want to | Read |
 |---|---|
 | Train and evaluate a first model | [Quick start](quick-start.md) |
+| Classify | [Binary](getting-started/binary-classification.md) and [multiclass](getting-started/multiclass-classification.md) classification |
+| Predict a number | [Regression](getting-started/regression.md) |
+| Handle data that changes | [Concept drift](getting-started/concept-drift.md) |
+| Find unusual instances | [Anomaly detection](getting-started/anomaly-detection.md) |
+| Group instances | [Clustering](getting-started/clustering.md) |
+| Read your own data | [Reading data](recipes/reading-data.md) |
+| Measure a model | [Evaluating models](recipes/model-evaluation.md) |
+| Keep a trained model | [Saving and loading](recipes/saving-loading.md) |
+| Let the library pick the model | [Choosing a model automatically](recipes/model-selection.md) |
+| Go as fast as possible | [Whole arrays at once](recipes/numpy-arrays.md) |
 | See which algorithms exist | [What's included](included.md) |
 | Use it from Python or NumPy | [Python usage](python.md) |
 | Use it from Rust | [Rust usage](rust.md) |
@@ -135,8 +151,8 @@ for name in sorted(os.listdir(os.path.join(SOURCE, "docs", "reports")), reverse=
         # Working titles such as "REPORT — sandbox `knn`: WeightedkNN, ..." lose their prefix.
         heading = re.sub(r"^REPORT\b[^:]*:\s*", "", title(pages[page], name))
         heading = re.sub(r"\s*\(\d{4}-\d\d-\d\d\)$", "", heading)
-        rows.append(f"| {name[:10]} | [{heading}]({name}) | {contents.get(name, '')} |")
-pages["reports/index.md"] = f"""# Reports
+        rows.append(f"| {name[:10]} | [{heading}](reports/{name}) | {contents.get(name, '')} |")
+pages["reports.md"] = f"""# Reports
 
 Measurements and comparisons made while building FugaxML, newest first. Each
 report says what was run, on what, and what came out; its scripts and raw
@@ -146,11 +162,11 @@ repository.
 | Date | Report | Contents |
 |---|---|---|
 """ + "\n".join(rows) + "\n"
-sources["reports/index.md"] = "docs/reports/README.md"
+sources["reports.md"] = "docs/reports/README.md"
 
 # -- links -----------------------------------------------------------------------------
 by_source = {path: page for page, path in sources.items() if path != "README.md" and not page.endswith("index.md")}
-by_source["docs/reports/README.md"] = "reports/index.md"
+by_source["docs/reports/README.md"] = "reports.md"
 anchors = {}  # heading slug -> page, for the pages cut from the README
 tops = {slug(names[0]): page for page, (heading, names) in SECTIONS.items() if heading}  # sections that became a page title
 for page, text in pages.items():
@@ -193,7 +209,7 @@ for page, text in pages.items():
     target = os.path.join(OUT, page)
     os.makedirs(os.path.dirname(target), exist_ok=True)
     # Text written here (the reports index, the table of the home page) already has site links.
-    text = text if page == "reports/index.md" else rewrite(text, page) + (NEXT if page == "index.md" else "")
+    text = text if page == "reports.md" else rewrite(text, page) + (NEXT if page == "index.md" else "")
     open(target, "w", encoding="utf-8").write(text)
 os.makedirs(os.path.join(OUT, "assets"))
 shutil.copy(os.path.join(SOURCE, "docs", "assets", "icon.svg"), os.path.join(OUT, "assets", "icon.svg"))
@@ -207,22 +223,35 @@ repo_name: fugaxml
 edit_uri: ""
 theme:
   name: material
+  variant: classic
+  language: en
   logo: assets/icon.svg
   favicon: assets/icon.svg
+  font:
+    text: Fira Sans
+    code: Fira Code
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      toggle: {{icon: material/weather-night, name: Dark mode}}
+      primary: indigo
+      accent: indigo
+      toggle: {{icon: material/brightness-7, name: Switch to dark mode}}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      toggle: {{icon: material/weather-sunny, name: Light mode}}
-  features: [navigation.tabs, navigation.sections, navigation.top, toc.follow, content.code.copy, search.highlight]
+      primary: indigo
+      accent: indigo
+      toggle: {{icon: material/brightness-4, name: Switch to light mode}}
+  features: [content.code.copy, navigation.tabs, navigation.instant, navigation.indexes, navigation.top]
 markdown_extensions:
-  - tables
   - admonition
+  - attr_list
+  - footnotes
+  - tables
   - md_in_html
-  - toc: {{permalink: true}}
-  - pymdownx.highlight
+  - toc: {{permalink: true, toc_depth: "1-3"}}
+  - pymdownx.details
+  - pymdownx.highlight: {{pygments_lang_class: true}}
+  - pymdownx.inlinehilite
   - pymdownx.superfences
 validation:
   nav: {{omitted_files: ignore}}
