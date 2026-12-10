@@ -199,9 +199,118 @@ and 2.234. Gains of about 1 %: on this dataset the other variables add
 little. Forecasting the seven variables jointly gives the target the same
 forecast as using the other six as past covariates.
 
-`OnlineForecaster` handles one variable; for several variables or
-covariates call `forecast_quantiles` with your own buffers. Online
-adaptation with covariates is not implemented.
+### In `OnlineForecaster`, frozen or adapting
+
+`OnlineForecaster` keeps the buffers for you, and adapts with them:
+
+```python
+from fugaxml.foundation import rolling_origin_evaluation
+
+rng = np.random.default_rng(1)
+plan = np.repeat(rng.uniform(-1, 1, 50), 12)                  # a set point that changes every 12 steps, known in advance
+room = np.cumsum(rng.normal(0, 0.05, 600))                    # something measured, not known in advance
+output = 10 + 2 * plan + 0.5 * room + rng.normal(0, 0.1, 600)
+
+def chronos2():   # a fresh model for each forecaster: adapters are inserted into the model object
+    return FoundationModel.from_pretrained("autogluon/chronos-2-small", backend="torch")
+
+
+forecaster = OnlineForecaster(chronos2(), prediction_length=12, context_length=256, adapter=LoRA(rank=4),
+                              past_covariates=["room"], future_covariates=["plan"])
+for t in range(300):
+    forecaster.update(output[t], {"room": room[t], "plan": plan[t]})      # one value of each per step
+quantiles = forecaster.forecast({"plan": plan[300:312]})                  # the next 12 values of what is known ahead
+print(quantiles.shape, forecaster.telemetry["updates"])
+
+frozen = OnlineForecaster(chronos2(), 12, 256, past_covariates=["room"], future_covariates=["plan"])
+scores = rolling_origin_evaluation(frozen, output, start=300, covariates={"room": room, "plan": plan})
+alone = rolling_origin_evaluation(OnlineForecaster(chronos2(), 12, 256), output, start=300)
+print(f"MASE with covariates {scores['mase']:.2f}, alone {alone['mase']:.2f}")
+```
+
+<!-- output -->
+```text
+(3, 12) 17
+MASE with covariates 0.86, alone 6.23
+```
+
+- `past_covariates` and `future_covariates` are lists of names. A name is in
+  one of them: past-only (measured, never known ahead) or known ahead.
+- `update(value, covariates)` takes one value of every covariate for that
+  step; a missing name raises. `forecast(future_covariates)` needs the next
+  `prediction_length` values of each covariate declared as known ahead, and
+  only of those.
+- `variates=n` makes the series a vector: `update` takes `n` values,
+  `forecast` returns `(n, levels, prediction_length)`.
+- **When adapting**, a training pair is cut from steps already given, with
+  the covariates of those same steps. The loss is computed on the variables
+  only. The future values of a past-only covariate are never given to the
+  model, in training as in forecasting; those of a known-ahead covariate
+  are, because at forecast time they will be known too. The tests check
+  both (changing the future of a past-only covariate changes no loss).
+- `rolling_origin_evaluation(forecaster, series, start, covariates=...)`
+  does the bookkeeping: at each origin it gives `forecast` only the
+  known-ahead values of the steps being forecast.
+- Chronos-2 and Chronos-3 only; Chronos-Bolt raises.
+
+Measured (MASE, 207 origins, LoRA rank 4, three seeds; frozen / rate 1e-5 /
+rate 1e-4):
+
+| | Chronos-2 small | Chronos-3 tiny |
+|---|---|---|
+| ETTh1, `OT` alone | 2.251 / 2.248 / 2.361 | 2.255 / 2.247 / 2.338 |
+| ETTh1, `OT` with six loads (past) and the hour (known ahead) | 2.238 / 2.263 / 2.378 | 2.223 / 2.216 / 2.345 |
+| ETTh1, seven variables jointly (mean of the seven) | 1.566 / 1.548 / 1.630 | 1.501 / 1.502 / 1.660 |
+| A series that follows a plan, alone | 3.690 / 3.588 / 4.134 | 3.434 / 3.429 / 3.731 |
+| The same, its plan known ahead | 0.794 / 0.722 / 0.709 | 0.735 / 0.660 / 0.601 |
+
+On the series that follows a plan the covariate is what matters (0.79
+against 3.69 without it), and adapting on top gains another 9 to 18 %. On
+ETTh1 nothing changes by more than about 1 % at 1e-5, and 1e-4 is 4 to 11 %
+worse, as without covariates. Details in the
+[report](reports/2026-12-10-foundation-forecasting.md#adapting-with-covariates-and-several-variables).
+
+## Timestamps and irregular sampling
+
+The models read values at a fixed step. When observations arrive at
+irregular times, give the forecaster the length of one step and it puts
+them on that grid:
+
+```python
+irregular = OnlineForecaster(FoundationModel.from_pretrained("amazon/chronos-bolt-tiny", backend="torch"),
+                             prediction_length=6, frequency=np.timedelta64(1, "h"))
+start = np.datetime64("2026-03-01T00:00")
+for minutes, value in [(0, 20.1), (25, 20.5), (65, 21.0), (130, 21.8), (310, 23.0)]:
+    irregular.update(value, timestamp=start + np.timedelta64(minutes, "m"))
+print(np.round(np.concatenate(list(irregular._history)), 2))     # the steps that are complete
+print(irregular.forecast().shape, irregular.forecast_timestamps()[0])
+```
+
+<!-- output -->
+```text
+[20.3 21.  21.8  nan  nan]
+(3, 6) 2026-03-01T06:00
+```
+
+- The grid starts at the first timestamp. Observations in the same step are
+  averaged (20.1 and 20.5 above), and a step without any is a missing value
+  (hours 3 and 4), which the Chronos models mask and other models get
+  forward-filled.
+- `forecast()` covers the steps after the one in progress, and
+  `forecast_timestamps()` says where each begins.
+- `frequency` and the timestamps are numbers, `datetime` with `timedelta`,
+  or `numpy.datetime64` with `numpy.timedelta64`. A timestamp before the
+  step in progress raises: observations must come in time order, up to one
+  step.
+- Adaptation, covariates and checkpoints work as without timestamps; a
+  covariate is averaged and left missing in the same way.
+- Choose the step yourself: there is no automatic choice. A step much
+  shorter than the usual gap between observations gives a series that is
+  mostly missing values.
+
+No accuracy was measured for irregular series; the tests check the
+bookkeeping (a series with one observation per step, at jittered times,
+gives exactly the forecasts of the plain series).
 
 ## Missing values
 
@@ -277,15 +386,65 @@ print(model.embed(with_gap, missing="ffill").shape)
 (256,)
 ```
 
-For embeddings `missing` is `"error"` (default) or `"ffill"`. Masking inside
-the model is not offered: the pooled positions would include the masked
-ones. A row with no observed value raises.
+For embeddings `missing` is `"error"` (default), `"ffill"` or `"mask"`:
+
+```python
+masked = model.embed(with_gap, missing="mask")
+print(masked.shape, np.allclose(model.embed(np.r_[np.full(16, np.nan), series[16:64]], missing="mask"), model.embed(series[16:64]), atol=1e-4))
+```
+
+<!-- output -->
+```text
+(256,) True
+```
+
+`"mask"` (the Chronos families on the PyTorch backend) lets the model treat
+NaN as not observed, and the embedding is the mean over the positions that
+hold observed values only: a value for Chronos-T5, a patch with at least
+one observed value for the others. So a series whose first 16 values are
+missing gets the embedding of the rest of it alone, as the example prints.
+The learners take the same option: `OnlineAdapterLearner(..., missing="mask")`,
+`DriftAwareFoundationLearner(..., missing="mask")` and
+`OnlineTransferLearner(..., missing="mask")` (which also takes `"ffill"`).
+The built-in Rust backend and `from_torch` models have no mask and raise.
+A row with no observed value raises.
+
+Which to use, measured with a random forest on frozen embeddings of two
+UCR datasets with 10 to 50 % of each series removed (accuracy with the
+mask minus accuracy with forward filling, in points, mean of six cases):
+
+| Missing values | Chronos-T5 tiny | Chronos-Bolt tiny | Chronos-2 small | Chronos-3 tiny |
+|---|---|---|---|---|
+| Single values at random | -0.1 | -1.8 | -1.0 | -1.7 |
+| One long gap per series | +4.9 | +0.5 | +2.3 | +0.7 |
+
+Forward filling is a little better when single readings are lost; the mask
+is better when a stretch is missing, most of all for Chronos-T5 (87.3
+against 74.3 % on ECG5000 with half of each series missing). Full tables in
+the [report](reports/2026-12-11-foundation-missing-embeddings.md).
 
 ## Custom models
 
 A model wrapped with `FoundationModel.from_torch(..., forecast=fn)` works
-with `forecast_quantiles` and with a frozen `OnlineForecaster`; TimesFM has a
-ready loader. See [custom models](foundation-custom-models.md).
+with `forecast_quantiles` and with a frozen `OnlineForecaster`. With
+`forecast_loss=fn` as well, the model's own training loss, the forecaster
+can adapt it with LoRA. TimesFM has a ready loader that brings both:
+
+<!-- skip -->
+```python
+from fugaxml.foundation import load_timesfm
+
+forecaster = OnlineForecaster(load_timesfm(device="cuda"), prediction_length=24,
+                              adapter=LoRA(rank=4, target_modules=("q_proj", "v_proj")))
+```
+
+Measured with TimesFM 2.5 (MASE, frozen / rate 1e-5 / rate 1e-4, three
+seeds): ETTh1 2.272 / 2.255 / 2.238, and the synthetic series whose
+pattern changes 0.784 / 0.766 / 0.745. Small gains, 1 to 5 %, for about
+four times the time; on ETTh1 at 1e-4 the quantile loss got 2 % worse
+while the median got better. See the
+[report](reports/2026-12-10-foundation-forecasting.md#adapting-timesfm)
+and [custom models](foundation-custom-models.md).
 
 ## Common mistakes
 
@@ -304,16 +463,21 @@ loss and never uses the future (a forecast is unchanged when later values
 are changed), the frozen forecaster and every refusal, rolling origins give
 each forecast only the past, several variables and covariates, missing
 values (partly, fully, infinite) for the four architectures, different
-lengths, custom forecast functions. Run with
+lengths, custom forecast functions and losses, timestamps on a grid,
+checkpoints. Run with
 `pytest python/tests/test_foundation_forecasting.py`. The measurements:
 `python docs/reports/foundation/bench_forecasting.py cuda out.json`.
 
 ## Limits
 
-- One variable in `OnlineForecaster`; no online adaptation with covariates
-  or several variables.
+- Several variables and covariates in `OnlineForecaster` need Chronos-2 or
+  Chronos-3. Covariates are numeric.
 - Adaptation trains LoRA in the encoder only; no full fine-tuning, and not
-  for Chronos-T5 or custom models.
-- No full checkpoint of `OnlineForecaster` (`adapter_state()` saves the LoRA
-  weights).
+  for Chronos-T5. A custom model needs to bring its loss, takes one
+  variable, and is not trained on pairs that have a missing value.
+- Irregular observations are put on a grid you choose; there is no
+  continuous-time model.
+- `save_checkpoint` / `from_checkpoint` stop and resume a forecaster
+  ([checkpoints](foundation-checkpoints.md#the-forecaster)); on GPU a
+  resumed run is not guaranteed to be bitwise equal.
 - No timestamps or irregular sampling: values are equally spaced.
