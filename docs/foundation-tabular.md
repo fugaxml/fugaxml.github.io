@@ -105,6 +105,40 @@ learner = OnlineInContextLearner(
 instances this made little difference in our measurements; it matters with a
 reservoir, which otherwise never forgets.
 
+The detector also works for regression (`TabICLRegressor`,
+`TabPFNRegressor`). There it is given the absolute error of each prediction
+divided by the standard deviation of the targets seen **before** that
+instance, so the scale is causal: it never uses the instance's own target
+or later ones. Until two different targets have been seen there is no scale
+and the detector is given nothing.
+
+Measured with both regressors on 8,000 instances
+([report](reports/2026-12-10-foundation-tabular.md#regression)): on a
+stream whose target function changes abruptly, the detector halved the
+error of the 500 instances after the change (TabICL: mean absolute error
+3.03 without it, 1.48 with it). On California housing, where nothing is
+known to change, it fired 18 times and made the error 2 to 6 % worse. Use
+it when you expect the relation between inputs and target to change.
+
+### 6. Evaluate in blocks, save and resume
+
+The public evaluator runs the block protocol of step 3 for you, and names
+it in the result:
+
+```python
+from fugaxml.evaluation import prequential_evaluation
+
+results = prequential_evaluation(stream, learner, batch_size=32)   # predicts each block of 32 before learning it
+print(results.protocol, results.cumulative.accuracy())
+```
+
+`learner.save_checkpoint("context.pkl")` saves the context, the detector
+and the counters, and `OnlineInContextLearner.from_checkpoint("context.pkl",
+TabICLClassifier())` continues from there with a new estimator of the same
+kind ([checkpoints](foundation-checkpoints.md#the-in-context-learner)).
+Labels that arrive late go through
+[`DelayedLabels`](evaluation-protocols.md#labels-that-arrive-later).
+
 ## TabPFN
 
 `TabPFNClassifier` works in the same way. Two things to know, as of
@@ -176,8 +210,7 @@ times the computing time.
 
 - Nominal attributes are passed as their numeric codes; tell the model which
   columns are categorical through its own options.
-- The drift detector is for classification only.
-- The learner is not saved with `save`; keep the context yourself if you
-  need to restart.
+- A checkpoint does not hold the model: you pass a new estimator, and
+  predictions continue exactly only if its `fit` is deterministic.
 - One run per configuration: the streams are fixed and the models were used
   with their default settings.

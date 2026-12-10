@@ -49,5 +49,10 @@ plots. From Rust: `cargo add fugaxml`.
 | Use a pretrained model on a stream | [Foundation models](foundation.md) |
 | Plug in a pretrained model of your own | [Using your own model](foundation-custom-models.md) |
 | Use TabPFN or TabICL on a stream | [Tabular models](foundation-tabular.md) |
+| Forecast a series as it arrives | [Forecasting](foundation-forecasting.md) |
+| Stop a learner and continue later | [Saving and resuming](foundation-checkpoints.md) |
+| Let the stream choose the foundation model setup | [AutoML for foundation models](foundation-automl.md) |
+| Evaluate in blocks or with late labels | [Evaluation protocols](evaluation-protocols.md) |
+| Predict several labels per instance | [Multi-label classification](multi-label.md) |
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |

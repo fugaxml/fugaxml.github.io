@@ -65,6 +65,11 @@ nav:
       - foundation.md
       - foundation-custom-models.md
       - foundation-tabular.md
+      - foundation-forecasting.md
+      - foundation-checkpoints.md
+      - foundation-automl.md
+      - evaluation-protocols.md
+      - multi-label.md
   - Benchmarks: benchmarks.md
   - Project:
       - building.md

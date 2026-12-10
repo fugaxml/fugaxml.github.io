@@ -38,7 +38,10 @@ SECTIONS = {
     "about.md": ("Acknowledgements and licence", ["Acknowledgements", "License"]),
 }
 COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": "docs/foundation-custom-models.md",
-          "foundation-tabular.md": "docs/foundation-tabular.md", "decisions.md": "docs/DECISIONS.md"}
+          "foundation-tabular.md": "docs/foundation-tabular.md", "decisions.md": "docs/DECISIONS.md",
+          "foundation-forecasting.md": "docs/foundation-forecasting.md", "foundation-checkpoints.md": "docs/foundation-checkpoints.md",
+          "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md",
+          "multi-label.md": "docs/multi-label.md"}
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
 TUTORIALS = ["binary-classification", "multiclass-classification", "regression", "concept-drift", "anomaly-detection", "clustering"]
 RECIPES = ["reading-data", "model-evaluation", "saving-loading", "model-selection", "numpy-arrays"]
@@ -57,6 +60,11 @@ NAV = """nav:
       - foundation.md
       - foundation-custom-models.md
       - foundation-tabular.md
+      - foundation-forecasting.md
+      - foundation-checkpoints.md
+      - foundation-automl.md
+      - evaluation-protocols.md
+      - multi-label.md
   - Benchmarks: benchmarks.md
   - Project:
       - building.md
@@ -122,6 +130,11 @@ NEXT = """
 | Use a pretrained model on a stream | [Foundation models](foundation.md) |
 | Plug in a pretrained model of your own | [Using your own model](foundation-custom-models.md) |
 | Use TabPFN or TabICL on a stream | [Tabular models](foundation-tabular.md) |
+| Forecast a series as it arrives | [Forecasting](foundation-forecasting.md) |
+| Stop a learner and continue later | [Saving and resuming](foundation-checkpoints.md) |
+| Let the stream choose the foundation model setup | [AutoML for foundation models](foundation-automl.md) |
+| Evaluate in blocks or with late labels | [Evaluation protocols](evaluation-protocols.md) |
+| Predict several labels per instance | [Multi-label classification](multi-label.md) |
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |
 """
