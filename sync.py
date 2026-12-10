@@ -64,6 +64,31 @@ NAV = """nav:
       - reports.md
       - about.md
 """
+# The colours of the logo: a dark slate (#1B1F2A) with ember orange (#FF5F3D) and amber (#FFB238).
+# Links on a white page use a darker orange, which is readable there (contrast 5 to 1).
+BRAND = """:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1B1F2A;
+  --md-primary-fg-color--light: #2A3040;
+  --md-primary-fg-color--dark: #12151D;
+  --md-primary-bg-color: #F2F4F8;
+  --md-primary-bg-color--light: #F2F4F8B3;
+  --md-accent-fg-color: #FF5F3D;
+  --md-accent-fg-color--transparent: #FF5F3D1A;
+  --md-typeset-a-color: #C4401C;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 225;
+  --md-primary-fg-color: #1B1F2A;
+  --md-primary-fg-color--light: #2A3040;
+  --md-primary-fg-color--dark: #12151D;
+  --md-primary-bg-color: #F2F4F8;
+  --md-accent-fg-color: #FFB238;
+  --md-accent-fg-color--transparent: #FFB2381A;
+  --md-typeset-a-color: #FFB238;
+}
+.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #FFB238; }
+.md-typeset h1 { color: var(--md-default-fg-color); }
+"""
 NEXT = """
 ## Where to go next
 
@@ -213,6 +238,8 @@ for page, text in pages.items():
     open(target, "w", encoding="utf-8").write(text)
 os.makedirs(os.path.join(OUT, "assets"))
 shutil.copy(os.path.join(SOURCE, "docs", "assets", "icon.svg"), os.path.join(OUT, "assets", "icon.svg"))
+os.makedirs(os.path.join(OUT, "stylesheets"))
+open(os.path.join(OUT, "stylesheets", "brand.css"), "w", encoding="utf-8").write(BRAND)
 
 open(os.path.join(HERE, "mkdocs.yml"), "w", encoding="utf-8").write(f"""# Written by sync.py; edit it there.
 site_name: FugaxML
@@ -233,15 +260,16 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle: {{icon: material/brightness-7, name: Switch to dark mode}}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle: {{icon: material/brightness-4, name: Switch to light mode}}
   features: [content.code.copy, navigation.tabs, navigation.instant, navigation.indexes, navigation.top]
+extra_css: [stylesheets/brand.css]
 markdown_extensions:
   - admonition
   - attr_list

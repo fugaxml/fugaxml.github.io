@@ -1,0 +1,22 @@
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1B1F2A;
+  --md-primary-fg-color--light: #2A3040;
+  --md-primary-fg-color--dark: #12151D;
+  --md-primary-bg-color: #F2F4F8;
+  --md-primary-bg-color--light: #F2F4F8B3;
+  --md-accent-fg-color: #FF5F3D;
+  --md-accent-fg-color--transparent: #FF5F3D1A;
+  --md-typeset-a-color: #C4401C;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 225;
+  --md-primary-fg-color: #1B1F2A;
+  --md-primary-fg-color--light: #2A3040;
+  --md-primary-fg-color--dark: #12151D;
+  --md-primary-bg-color: #F2F4F8;
+  --md-accent-fg-color: #FFB238;
+  --md-accent-fg-color--transparent: #FFB2381A;
+  --md-typeset-a-color: #FFB238;
+}
+.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #FFB238; }
+.md-typeset h1 { color: var(--md-default-fg-color); }
