@@ -1,8 +1,5 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joseEnrique/fugaxml/main/docs/assets/logo-dark.svg">
-    <img alt="FugaxML" src="https://raw.githubusercontent.com/joseEnrique/fugaxml/main/docs/assets/logo.svg" width="420">
-  </picture>
+  <img alt="FugaxML" src="assets/logo.svg#only-light" width="420"><img alt="FugaxML" src="assets/logo-dark.svg#only-dark" width="420">
 </h1>
 
 <p align="center">

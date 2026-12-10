@@ -67,27 +67,38 @@ NAV = """nav:
 # The colours of the logo: a dark slate (#1B1F2A) with ember orange (#FF5F3D) and amber (#FFB238).
 # Links on a white page use a darker orange, which is readable there (contrast 5 to 1).
 BRAND = """:root, [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #1B1F2A;
-  --md-primary-fg-color--light: #2A3040;
-  --md-primary-fg-color--dark: #12151D;
-  --md-primary-bg-color: #F2F4F8;
-  --md-primary-bg-color--light: #F2F4F8B3;
+  --md-primary-fg-color: #FF5F3D;
+  --md-primary-fg-color--light: #FFB238;
+  --md-primary-fg-color--dark: #C4401C;
+  --md-primary-bg-color: #1B1F2A;
+  --md-primary-bg-color--light: #1B1F2AB3;
   --md-accent-fg-color: #FF5F3D;
   --md-accent-fg-color--transparent: #FF5F3D1A;
   --md-typeset-a-color: #C4401C;
 }
 [data-md-color-scheme="slate"] {
   --md-hue: 225;
-  --md-primary-fg-color: #1B1F2A;
-  --md-primary-fg-color--light: #2A3040;
-  --md-primary-fg-color--dark: #12151D;
-  --md-primary-bg-color: #F2F4F8;
+  --md-default-bg-color: #1B1F2A;
+  --md-primary-fg-color: #FF5F3D;
+  --md-primary-fg-color--light: #FFB238;
+  --md-primary-fg-color--dark: #C4401C;
+  --md-primary-bg-color: #1B1F2A;
+  --md-primary-bg-color--light: #1B1F2AB3;
   --md-accent-fg-color: #FFB238;
   --md-accent-fg-color--transparent: #FFB2381A;
   --md-typeset-a-color: #FFB238;
 }
-.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #FFB238; }
-.md-typeset h1 { color: var(--md-default-fg-color); }
+/* The header is the gradient of the logo, with dark text; the tabs are a dark strip under it. */
+.md-header { background: linear-gradient(90deg, #FF5F3D, #FFB238); color: #1B1F2A; }
+.md-tabs { background: #1B1F2A; color: #F2F4F8; }
+.md-tabs__link { color: #F2F4F8; opacity: .8; }
+.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #FFB238; opacity: 1; }
+.md-search__form { background: #1B1F2A26; }
+.md-search__input, .md-search__input::placeholder, .md-search__icon { color: #1B1F2A; }
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: #C4401C; }
+[data-md-color-scheme="slate"] .md-nav__link--active, [data-md-color-scheme="slate"] .md-nav__item .md-nav__link--active { color: #FFB238; }
+/* One logo for each colour scheme of the site (not of the system). */
+[data-md-color-scheme="slate"] img[src$="#only-light"], [data-md-color-scheme="default"] img[src$="#only-dark"] { display: none; }
 """
 NEXT = """
 ## Where to go next
@@ -177,6 +188,14 @@ for name in sorted(os.listdir(os.path.join(SOURCE, "docs", "reports")), reverse=
         heading = re.sub(r"^REPORT\b[^:]*:\s*", "", title(pages[page], name))
         heading = re.sub(r"\s*\(\d{4}-\d\d-\d\d\)$", "", heading)
         rows.append(f"| {name[:10]} | [{heading}](reports/{name}) | {contents.get(name, '')} |")
+# The README picks its logo by the colour scheme of the system; the site has its own switch.
+pages["index.md"], found = re.subn(
+    r"<picture>.*?</picture>",
+    '<img alt="FugaxML" src="assets/logo.svg#only-light" width="420">'
+    '<img alt="FugaxML" src="assets/logo-dark.svg#only-dark" width="420">',
+    pages["index.md"], flags=re.S)
+assert found == 1, "the logo of the README was not found"
+
 pages["reports.md"] = f"""# Reports
 
 Measurements and comparisons made while building FugaxML, newest first. Each
@@ -237,7 +256,8 @@ for page, text in pages.items():
     text = text if page == "reports.md" else rewrite(text, page) + (NEXT if page == "index.md" else "")
     open(target, "w", encoding="utf-8").write(text)
 os.makedirs(os.path.join(OUT, "assets"))
-shutil.copy(os.path.join(SOURCE, "docs", "assets", "icon.svg"), os.path.join(OUT, "assets", "icon.svg"))
+for asset in ("icon.svg", "logo.svg", "logo-dark.svg"):
+    shutil.copy(os.path.join(SOURCE, "docs", "assets", asset), os.path.join(OUT, "assets", asset))
 os.makedirs(os.path.join(OUT, "stylesheets"))
 open(os.path.join(OUT, "stylesheets", "brand.css"), "w", encoding="utf-8").write(BRAND)
 

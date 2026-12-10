@@ -1,22 +1,33 @@
 :root, [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #1B1F2A;
-  --md-primary-fg-color--light: #2A3040;
-  --md-primary-fg-color--dark: #12151D;
-  --md-primary-bg-color: #F2F4F8;
-  --md-primary-bg-color--light: #F2F4F8B3;
+  --md-primary-fg-color: #FF5F3D;
+  --md-primary-fg-color--light: #FFB238;
+  --md-primary-fg-color--dark: #C4401C;
+  --md-primary-bg-color: #1B1F2A;
+  --md-primary-bg-color--light: #1B1F2AB3;
   --md-accent-fg-color: #FF5F3D;
   --md-accent-fg-color--transparent: #FF5F3D1A;
   --md-typeset-a-color: #C4401C;
 }
 [data-md-color-scheme="slate"] {
   --md-hue: 225;
-  --md-primary-fg-color: #1B1F2A;
-  --md-primary-fg-color--light: #2A3040;
-  --md-primary-fg-color--dark: #12151D;
-  --md-primary-bg-color: #F2F4F8;
+  --md-default-bg-color: #1B1F2A;
+  --md-primary-fg-color: #FF5F3D;
+  --md-primary-fg-color--light: #FFB238;
+  --md-primary-fg-color--dark: #C4401C;
+  --md-primary-bg-color: #1B1F2A;
+  --md-primary-bg-color--light: #1B1F2AB3;
   --md-accent-fg-color: #FFB238;
   --md-accent-fg-color--transparent: #FFB2381A;
   --md-typeset-a-color: #FFB238;
 }
-.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #FFB238; }
-.md-typeset h1 { color: var(--md-default-fg-color); }
+/* The header is the gradient of the logo, with dark text; the tabs are a dark strip under it. */
+.md-header { background: linear-gradient(90deg, #FF5F3D, #FFB238); color: #1B1F2A; }
+.md-tabs { background: #1B1F2A; color: #F2F4F8; }
+.md-tabs__link { color: #F2F4F8; opacity: .8; }
+.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #FFB238; opacity: 1; }
+.md-search__form { background: #1B1F2A26; }
+.md-search__input, .md-search__input::placeholder, .md-search__icon { color: #1B1F2A; }
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: #C4401C; }
+[data-md-color-scheme="slate"] .md-nav__link--active, [data-md-color-scheme="slate"] .md-nav__item .md-nav__link--active { color: #FFB238; }
+/* One logo for each colour scheme of the site (not of the system). */
+[data-md-color-scheme="slate"] img[src$="#only-light"], [data-md-color-scheme="default"] img[src$="#only-dark"] { display: none; }
