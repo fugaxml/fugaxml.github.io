@@ -1,6 +1,7 @@
 # Written by sync.py; edit it there.
 site_name: FugaxML
-site_description: Online machine learning with a Rust core and a Python API
+site_url: https://fugaxml.github.io/
+site_description: Fast online machine learning for data streams. A Rust core with a Python API.
 repo_url: https://github.com/joseEnrique/fugaxml
 repo_name: fugaxml
 edit_uri: ""
@@ -15,7 +16,7 @@ theme:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle: {icon: material/weather-sunny, name: Light mode}
-  features: [navigation.sections, navigation.top, content.code.copy, search.highlight]
+  features: [navigation.tabs, navigation.sections, navigation.top, toc.follow, content.code.copy, search.highlight]
 markdown_extensions:
   - tables
   - admonition
@@ -25,28 +26,21 @@ markdown_extensions:
   - pymdownx.superfences
 validation:
   nav: {omitted_files: ignore}
+  links: {anchors: warn}
 nav:
   - Home: index.md
+  - Getting started:
+      - Quick start: quick-start.md
+      - What's included: included.md
+  - User guide:
+      - Python usage: python.md
+      - Rust usage: rust.md
+      - Building from source: building.md
   - Foundation models:
       - Guide: foundation.md
       - Using your own model: foundation-custom-models.md
-  - Reports:
-      - Overview: reports/README.md
-      - "Foundation learners on real time series (2026-12-09)": reports/2026-12-09-foundation-real-data.md
-      - "Foundation models on GPU: validation (2026-12-09)": reports/2026-12-09-foundation-gpu.md
-      - "Forgetting mitigation and drift actions (2026-12-09)": reports/2026-12-09-foundation-forgetting.md
-      - "Foundation models: online LoRA, replay and drift-aware adaptation (2026-12-09)": reports/2026-12-09-foundation-adaptation.md
-      - "Foundation models: online transfer learning with a frozen Chronos encoder (2026-12-08)": reports/2026-12-08-foundation.md
-      - "AutoML block (`automl`): online model selection as in `capymoa.automl` (2026-11-30)": reports/2026-11-30-automl.md
-      - "automl2: AdaptiveModelSelection (our own online selector) and AutoML for regression (2026-11-30)": reports/2026-11-30-automl-adaptive.md
-      - "reg2: SOKNLBT, SOKNL, ShrubsRegressor (2026-11-29)": reports/2026-11-29-regressors.md
-      - "REPORT: synthetic stream generators and drift streams (agent `gen`) (2026-11-29)": reports/2026-11-29-generators.md
-      - "Stream clustering (CapyMOA's `capymoa.cluster`): CluStream, DenStream, ClusTree (2026-11-29)": reports/2026-11-29-cluster.md
-      - "REPORT — sandbox `boost`: gradient-based tree learners of CapyMOA (2026-11-29)": reports/2026-11-29-boosting.md
-      - "Cases below CapyMOA: investigation (2026-11-29) (2026-11-29)": reports/2026-11-29-below-capymoa.md
-      - "REPORT — sandbox `regtree`: tree-based regressors (2026-11-28)": reports/2026-11-28-regtree.md
-      - "REPORT — sandbox `knn`: WeightedkNN, SAMkNN, CSMOTE (2026-11-28)": reports/2026-11-28-knn.md
-      - "REPORT — drift detectors (sandbox `detectors`) (2026-11-28)": reports/2026-11-28-detectors.md
-      - "REPORT — anomaly detectors (sandbox `anomaly`) (2026-11-28)": reports/2026-11-28-anomaly.md
-      - "2026-11-28-anomaly-tables.md (2026-11-28)": reports/2026-11-28-anomaly-tables.md
-  - Design decisions: DECISIONS.md
+  - Benchmarks: benchmarks.md
+  - Project:
+      - Design decisions: decisions.md
+      - Reports: reports/index.md
+      - Acknowledgements and licence: about.md
