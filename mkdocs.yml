@@ -39,6 +39,7 @@ nav:
   - Foundation models:
       - Guide: foundation.md
       - Using your own model: foundation-custom-models.md
+      - Tabular models: foundation-tabular.md
   - Benchmarks: benchmarks.md
   - Project:
       - Design decisions: decisions.md

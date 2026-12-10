@@ -7,6 +7,7 @@ repository.
 
 | Date | Report | Contents |
 |---|---|---|
+| 2026-12-10 | [Tabular foundation models as online in-context learners](2026-12-10-foundation-tabular.md) | Tabular foundation models (TabICL, TabPFN v2) as online in-context learners on Electricity, Covertype and SEA, against a Hoeffding Tree and an Adaptive Random Forest: accuracy, context choices, drift detection, time. |
 | 2026-12-09 | [Foundation learners on real time series](2026-12-09-foundation-real-data.md) | Foundation models on five real datasets of the UCR archive, three seeds: stationary streams and an injected label swap, against an Adaptive Random Forest on the raw series. |
 | 2026-12-09 | [Foundation models on GPU: validation](2026-12-09-foundation-gpu.md) | Foundation models on GPU (RTX 4060 and RTX 2070): parity with CPU for embeddings, accuracy and checkpoints; latency of embedding and of training steps. |
 | 2026-12-09 | [Forgetting mitigation and drift actions](2026-12-09-foundation-forgetting.md) | Foundation models: prioritised replay, distillation and Elastic Weight Consolidation against forgetting; one set of adapter weights per concept on a recurring stream; a label-free drift signal from the embeddings. Synthetic streams and UCR datasets. |

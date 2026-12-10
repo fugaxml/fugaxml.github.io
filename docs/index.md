@@ -41,5 +41,6 @@ plots. From Rust: `cargo add fugaxml`.
 | Use it from Rust | [Rust usage](rust.md) |
 | Use a pretrained model on a stream | [Foundation models](foundation.md) |
 | Plug in a pretrained model of your own | [Using your own model](foundation-custom-models.md) |
+| Use TabPFN or TabICL on a stream | [Tabular models](foundation-tabular.md) |
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |

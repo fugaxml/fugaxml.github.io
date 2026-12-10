@@ -37,6 +37,7 @@ SECTIONS = {
     "about.md": ("Acknowledgements and licence", ["Acknowledgements", "License"]),
 }
 COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": "docs/foundation-custom-models.md",
+          "foundation-tabular.md": "docs/foundation-tabular.md",
           "decisions.md": "docs/DECISIONS.md"}
 NAV = """nav:
   - Home: index.md
@@ -50,6 +51,7 @@ NAV = """nav:
   - Foundation models:
       - Guide: foundation.md
       - Using your own model: foundation-custom-models.md
+      - Tabular models: foundation-tabular.md
   - Benchmarks: benchmarks.md
   - Project:
       - Design decisions: decisions.md
@@ -67,6 +69,7 @@ NEXT = """
 | Use it from Rust | [Rust usage](rust.md) |
 | Use a pretrained model on a stream | [Foundation models](foundation.md) |
 | Plug in a pretrained model of your own | [Using your own model](foundation-custom-models.md) |
+| Use TabPFN or TabICL on a stream | [Tabular models](foundation-tabular.md) |
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |
 """
