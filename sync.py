@@ -41,7 +41,7 @@ COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": 
           "foundation-tabular.md": "docs/foundation-tabular.md", "decisions.md": "docs/DECISIONS.md",
           "foundation-forecasting.md": "docs/foundation-forecasting.md", "foundation-checkpoints.md": "docs/foundation-checkpoints.md",
           "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md",
-          "multi-label.md": "docs/multi-label.md"}
+          "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md"}
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
 TUTORIALS = ["binary-classification", "multiclass-classification", "regression", "concept-drift", "anomaly-detection", "clustering"]
 RECIPES = ["reading-data", "model-evaluation", "saving-loading", "model-selection", "numpy-arrays"]
@@ -68,6 +68,7 @@ NAV = """nav:
   - Benchmarks: benchmarks.md
   - Project:
       - building.md
+      - changelog.md
       - decisions.md
       - reports.md
       - about.md

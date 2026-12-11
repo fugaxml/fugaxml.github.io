@@ -73,6 +73,7 @@ nav:
   - Benchmarks: benchmarks.md
   - Project:
       - building.md
+      - changelog.md
       - decisions.md
       - reports.md
       - about.md
