@@ -8,6 +8,7 @@ repository.
 | Date | Report | Contents |
 |---|---|---|
 | 2026-12-11 | [Multi-label learning: classical learners and foundation models](reports/2026-12-11-multilabel.md) | Multi-label learning: binary relevance and classifier chains on five public datasets, a cross-check of the chain against river, and foundation learners on PTB-XL (ECGs, five diagnostic groups). |
+| 2026-12-11 | [Several variables per window in the classification learners](reports/2026-12-11-foundation-variates.md) | Several variables per window in the classification learners: one, three and twelve ECG leads of PTB-XL and two UEA datasets, each variable encoded on its own or jointly. |
 | 2026-12-11 | [A text encoder on a stream of posts](reports/2026-12-11-foundation-text.md) | A text encoder (all-MiniLM-L6-v2) with the foundation learners on 20 Newsgroups as a stream, stationary and with renamed labels, against hashed word counts. |
 | 2026-12-11 | [What to do with the head at a drift, on real series](reports/2026-12-11-foundation-shrink-head.md) | Keeping, resetting or shrinking the classification head at a drift: four model families on three UCR datasets with renamed labels. |
 | 2026-12-11 | [Missing values in embeddings: the model's mask against forward filling](reports/2026-12-11-foundation-missing-embeddings.md) | Embeddings of series with gaps: the model's own mask against forward filling, on two UCR datasets and four model families. |
