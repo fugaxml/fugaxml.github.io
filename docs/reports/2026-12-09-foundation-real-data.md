@@ -1,3 +1,7 @@
+---
+description: "now measured only on four synthetic streams with one seed, on five real datasets with three seeds."
+---
+
 # Foundation learners on real time series
 
 Date: 2026-12-09. Scope: the strategies of the two foundation reports, until

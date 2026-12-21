@@ -1,3 +1,7 @@
+---
+description: "configurations on the stream, compared with each of the six run alone. Guide: foundation-automl.md."
+---
+
 # AutoML for foundation models against its own candidates
 
 Date: 2026-12-10. Scope: `FoundationAutoML` choosing among six

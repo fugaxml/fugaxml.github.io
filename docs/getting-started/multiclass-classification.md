@@ -1,3 +1,7 @@
+---
+description: "Nothing changes in the code with more than two classes: the schema carries the number of classes and every classifier accepts any number."
+---
+
 # Multiclass classification
 
 Nothing changes in the code with more than two classes: the schema carries

@@ -1,3 +1,7 @@
+---
+description: "Releases: pushing a version tag (v) runs .github/workflows/wheels.yml, which builds the wheels for Linux (x86‑64 and aarch64, manylinux and musllinux)..."
+---
+
 # Building from source
 
 ```bash

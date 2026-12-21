@@ -1,3 +1,7 @@
+---
+description: "All numbers below were measured in this copy (CapyMOA 0.15.1). They come from results/ (raw.csv, raw_shrubs.csv, summary.md, shrubs_port_check.csv)."
+---
+
 # reg2: SOKNLBT, SOKNL, ShrubsRegressor
 
 All numbers below were measured in this copy (CapyMOA 0.15.1). They come from `results/`

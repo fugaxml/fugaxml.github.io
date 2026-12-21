@@ -1,3 +1,7 @@
+---
+description: "When the data is already in NumPy arrays, the classes at the top level of fugaxml process whole arrays inside Rust in one call. There is no schema and no..."
+---
+
 # Whole arrays at once
 
 When the data is already in NumPy arrays, the classes at the top level of

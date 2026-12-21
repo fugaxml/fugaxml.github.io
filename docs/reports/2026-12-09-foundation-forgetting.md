@@ -1,3 +1,7 @@
+---
+description: "adaptation report: prioritised replay, distillation, Elastic Weight Consolidation (EWC), one set of adapter weights per concept with switching, and a drift..."
+---
+
 # Forgetting mitigation and drift actions
 
 Date: 2026-12-09. Scope: the pieces added to continual adaptation after the

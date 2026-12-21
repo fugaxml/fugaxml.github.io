@@ -1,3 +1,7 @@
+---
+description: "On a stream there is no separate test set: each instance is first predicted and then learned (test-then-train, or prequential evaluation). Every prediction..."
+---
+
 # Evaluating models
 
 On a stream there is no separate test set: each instance is first predicted

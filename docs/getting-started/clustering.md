@@ -1,3 +1,7 @@
+---
+description: "A stream clusterer summarises the instances seen so far into a bounded number of micro-clusters, each a centre, a radius and a weight. Asked for a..."
+---
+
 # Clustering
 
 A stream clusterer summarises the instances seen so far into a bounded

@@ -1,3 +1,7 @@
+---
+description: "device='cuda', which until now had only been run on CPU."
+---
+
 # Foundation models on GPU: validation
 
 Date: 2026-12-09. Scope: the PyTorch backend of `fugaxml.foundation` with

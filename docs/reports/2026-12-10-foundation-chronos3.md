@@ -1,3 +1,7 @@
+---
+description: "Chronos-3 sizes, on a stream whose labels change abruptly. Earlier reports had single runs of 67.6 % (tiny), 92.5 % (mini) and 67.9 % on CPU against"
+---
+
 # Chronos-3: unstable online adaptation after a drift
 
 Date: 2026-12-10. Scope: `DriftAwareFoundationLearner` with LoRA on the three

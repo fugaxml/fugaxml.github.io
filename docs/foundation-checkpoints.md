@@ -1,3 +1,7 @@
+---
+description: "A learner that adapts online holds much more than weights: an optimiser, a replay buffer, instances waiting for the next step, a drift detector. This page..."
+---
+
 # Saving a foundation learner and resuming it
 
 A learner that adapts online holds much more than weights: an optimiser, a

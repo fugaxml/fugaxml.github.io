@@ -1,3 +1,7 @@
+---
+description: "How to plug a PyTorch model that FugaxML has no loader for (TimesFM, MOMENT, PatchTST, one you trained yourself) into the foundation learners."
+---
+
 # Using your own pretrained model
 
 How to plug a PyTorch model that FugaxML has no loader for (TimesFM, MOMENT,

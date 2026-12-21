@@ -1,7 +1,7 @@
 # Written by sync.py; edit it there.
 site_name: FugaxML
 site_url: https://fugaxml.github.io/
-site_description: Fast online machine learning for data streams. A Rust core with a Python API.
+site_description: "FugaxML is a fast online machine learning library for data streams, with a Rust core and a Python API: Hoeffding trees, adaptive random forests, concept drift detection, anomaly detection, AutoML and foundation models."
 repo_url: https://github.com/joseEnrique/fugaxml
 repo_name: fugaxml
 edit_uri: ""
@@ -48,6 +48,7 @@ nav:
       - Getting started:
           - getting-started/binary-classification.md
           - getting-started/multiclass-classification.md
+          - getting-started/multi-label.md
           - getting-started/regression.md
           - getting-started/concept-drift.md
           - getting-started/anomaly-detection.md
@@ -59,6 +60,8 @@ nav:
       - recipes/saving-loading.md
       - recipes/model-selection.md
       - recipes/numpy-arrays.md
+      - recipes/sensors-at-different-rates.md
+      - recipes/irregular-readings.md
       - python.md
       - rust.md
   - Foundation models:

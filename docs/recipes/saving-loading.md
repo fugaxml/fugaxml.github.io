@@ -1,3 +1,7 @@
+---
+description: "A model that has learned from a stream can be written to a file and read back, to keep learning or to predict elsewhere."
+---
+
 # Saving and loading models
 
 A model that has learned from a stream can be written to a file and read

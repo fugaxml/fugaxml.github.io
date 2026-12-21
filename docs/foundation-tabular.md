@@ -1,3 +1,7 @@
+---
+description: "TabPFN and TabICL are pretrained models for tables. They are not trained on your data: they read a set of labelled rows, the context, together with the rows..."
+---
+
 # Tabular foundation models on a stream
 
 TabPFN and TabICL are pretrained models for tables. They are not trained on

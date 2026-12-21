@@ -1,3 +1,7 @@
+---
+description: " Rust core crates/fugaxml/src/generators.rs (new; pub mod generators; in lib.rs): trait Generator (header(), n_features(), next_into(&mut [f64]) -> f64..."
+---
+
 # REPORT: synthetic stream generators and drift streams (agent `gen`)
 
 ## What was implemented

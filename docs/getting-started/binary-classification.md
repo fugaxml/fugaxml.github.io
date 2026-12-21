@@ -1,3 +1,7 @@
+---
+description: "The task: predict one of two classes for each instance of a stream, and learn from its label right after."
+---
+
 # Binary classification
 
 The task: predict one of two classes for each instance of a stream, and

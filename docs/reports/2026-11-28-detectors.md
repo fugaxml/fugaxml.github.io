@@ -1,3 +1,7 @@
+---
+description: "All numbers were measured in this copy against CapyMOA 0.15.1 (SciPy 1.17.1 behind its data-drift detectors). The scripts that produced them are in..."
+---
+
 # REPORT — drift detectors (sandbox `detectors`)
 
 All numbers were measured in this copy against CapyMOA 0.15.1 (SciPy 1.17.1 behind

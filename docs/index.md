@@ -1,3 +1,8 @@
+---
+title: "Online machine learning for data streams in Python and Rust"
+description: "FugaxML is a fast online machine learning library for data streams, with a Rust core and a Python API: Hoeffding trees, adaptive random forests, concept drift detection, anomaly detection, AutoML and foundation models."
+---
+
 <h1 align="center">
   <img alt="FugaxML" src="assets/logo.svg#only-light" width="420"><img alt="FugaxML" src="assets/logo-dark.svg#only-dark" width="420">
 </h1>
@@ -34,6 +39,7 @@ plots. From Rust: `cargo add fugaxml`.
 |---|---|
 | Train and evaluate a first model | [Quick start](quick-start.md) |
 | Classify | [Binary](getting-started/binary-classification.md) and [multiclass](getting-started/multiclass-classification.md) classification |
+| Predict several labels at once | [Several labels per instance](getting-started/multi-label.md) |
 | Predict a number | [Regression](getting-started/regression.md) |
 | Handle data that changes | [Concept drift](getting-started/concept-drift.md) |
 | Find unusual instances | [Anomaly detection](getting-started/anomaly-detection.md) |
@@ -43,6 +49,8 @@ plots. From Rust: `cargo add fugaxml`.
 | Keep a trained model | [Saving and loading](recipes/saving-loading.md) |
 | Let the library pick the model | [Choosing a model automatically](recipes/model-selection.md) |
 | Go as fast as possible | [Whole arrays at once](recipes/numpy-arrays.md) |
+| Classify windows of sensors at different rates | [Sensors at different rates](recipes/sensors-at-different-rates.md) |
+| Forecast readings that arrive at irregular times | [Readings at irregular times](recipes/irregular-readings.md) |
 | See which algorithms exist | [What's included](included.md) |
 | Use it from Python or NumPy | [Python usage](python.md) |
 | Use it from Rust | [Rust usage](rust.md) |

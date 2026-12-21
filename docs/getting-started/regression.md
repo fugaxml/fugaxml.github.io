@@ -1,3 +1,7 @@
+---
+description: "The target is a number. Instances have y_value instead of y_index, and the models are in fugaxml.regressor."
+---
+
 # Regression
 
 The target is a number. Instances have `y_value` instead of `y_index`, and

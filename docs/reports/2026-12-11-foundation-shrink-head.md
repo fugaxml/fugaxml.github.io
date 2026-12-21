@@ -1,3 +1,7 @@
+---
+description: "DriftAwareFoundationLearner against its default, which keeps the head, on real series and four model families. It follows the research report, where..."
+---
+
 # What to do with the head at a drift, on real series
 
 Date: 2026-12-11. Scope: the actions `"reset_head"` and `"shrink_head"` of

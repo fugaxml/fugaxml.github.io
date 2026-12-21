@@ -1,3 +1,7 @@
+---
+description: "The Python API is compatible with CapyMOA's: same classes, parameters and evaluation functions."
+---
+
 # What's included
 
 The Python API is compatible with CapyMOA's: same classes, parameters and

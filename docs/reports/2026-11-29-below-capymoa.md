@@ -1,3 +1,7 @@
+---
+description: "Prequential accuracy. 'Before' = version of the Nov 28 real-data benchmark (benchmarks/results/2026-11-28-real-full/); 'Now' = after the two changes..."
+---
+
 # Cases below CapyMOA: investigation (2026-11-29)
 
 Prequential accuracy. "Before" = version of the Nov 28 real-data benchmark

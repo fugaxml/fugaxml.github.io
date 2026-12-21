@@ -1,3 +1,7 @@
+---
+description: "On a stream the relation between attributes and target can change: what the model learned stops being true. This page builds a stream that changes, shows..."
+---
+
 # Concept drift
 
 On a stream the relation between attributes and target can change: what the

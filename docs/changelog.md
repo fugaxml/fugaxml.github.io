@@ -1,3 +1,7 @@
+---
+description: "What changed in each version of FugaxML. The newest version is first. 'Unreleased' is what is in the repository and not yet in a release. Each entry says..."
+---
+
 # Changelog
 
 What changed in each version of FugaxML. The newest version is first.
@@ -6,6 +10,33 @@ entry says what a user can now do; the measurements behind it are in
 `docs/reports/`, and the reasons in `docs/DECISIONS.md`.
 
 ## Unreleased
+
+## 0.6.0 - 2026-12-21
+
+### Added
+
+- `fugaxml.multilabel.OnlineThresholds(learner)`: one decision threshold
+  per label, learned on the stream, for any multi-label learner with
+  `predict_proba`. It raises macro-F1 on rare labels and lowers exact
+  match (guide `multi-label.md`, report `2026-12-11-multilabel.md`).
+- Variables of different lengths in one window: `variates=[96, 24]` in
+  `FoundationModel.embed` and the foundation learners, each on its own
+  with any model or jointly with Chronos-2 and Chronos-3.
+- `LoRA(mixing_layers=True)`: adapters also in the layers of Chronos-2 and
+  Chronos-3 in which the variables attend to each other.
+- `OnlineForecaster.ready`: whether there is an observation in the context
+  to forecast from.
+- Example pages with their output: several labels per instance, sensors
+  at different rates, readings at irregular times (`docs/examples`).
+
+### Changed
+
+- `rolling_origin_evaluation(..., timestamps=...)` no longer stops when a
+  silence longer than the context leaves the forecaster without
+  observations: it skips those origins and returns how many in
+  `skipped_origins`.
+
+## 0.5.0 - 2026-12-11
 
 ### Changed
 

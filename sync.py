@@ -43,8 +43,8 @@ COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": 
           "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md",
           "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md"}
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
-TUTORIALS = ["binary-classification", "multiclass-classification", "regression", "concept-drift", "anomaly-detection", "clustering"]
-RECIPES = ["reading-data", "model-evaluation", "saving-loading", "model-selection", "numpy-arrays"]
+TUTORIALS = ["binary-classification", "multiclass-classification", "multi-label", "regression", "concept-drift", "anomaly-detection", "clustering"]
+RECIPES = ["reading-data", "model-evaluation", "saving-loading", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
 COPIED.update({f"getting-started/{name}.md": f"docs/examples/{name}.md" for name in TUTORIALS})
 COPIED.update({f"recipes/{name}.md": f"docs/examples/{name}.md" for name in RECIPES})
 NAV = """nav:
@@ -116,6 +116,7 @@ NEXT = """
 |---|---|
 | Train and evaluate a first model | [Quick start](quick-start.md) |
 | Classify | [Binary](getting-started/binary-classification.md) and [multiclass](getting-started/multiclass-classification.md) classification |
+| Predict several labels at once | [Several labels per instance](getting-started/multi-label.md) |
 | Predict a number | [Regression](getting-started/regression.md) |
 | Handle data that changes | [Concept drift](getting-started/concept-drift.md) |
 | Find unusual instances | [Anomaly detection](getting-started/anomaly-detection.md) |
@@ -125,6 +126,8 @@ NEXT = """
 | Keep a trained model | [Saving and loading](recipes/saving-loading.md) |
 | Let the library pick the model | [Choosing a model automatically](recipes/model-selection.md) |
 | Go as fast as possible | [Whole arrays at once](recipes/numpy-arrays.md) |
+| Classify windows of sensors at different rates | [Sensors at different rates](recipes/sensors-at-different-rates.md) |
+| Forecast readings that arrive at irregular times | [Readings at irregular times](recipes/irregular-readings.md) |
 | See which algorithms exist | [What's included](included.md) |
 | Use it from Python or NumPy | [Python usage](python.md) |
 | Use it from Rust | [Rust usage](rust.md) |
@@ -139,6 +142,30 @@ NEXT = """
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |
 """
+
+
+# What search engines show: the title and the description of the home page, and for every other
+# page a description made of its first paragraph.
+HOME_TITLE = "Online machine learning for data streams in Python and Rust"  # the site adds " - FugaxML"
+DESCRIPTION = ("FugaxML is a fast online machine learning library for data streams, with a Rust core and a Python API: "
+               "Hoeffding trees, adaptive random forests, concept drift detection, anomaly detection, AutoML and foundation models.")
+
+
+def described(text, page):
+    """`text` with a front matter that gives the page its description (and the home page its title)."""
+    if page == "index.md":
+        return f'---\ntitle: "{HOME_TITLE}"\ndescription: "{DESCRIPTION}"\n---\n\n' + text
+    paragraph = []
+    for line, outside in lines_outside_code(text):
+        prose = outside and line.strip() and not re.match(r"\s*([#|<>!-]|\d+\.|Date:)", line)
+        if prose:
+            paragraph.append(line.strip())
+        elif paragraph:
+            break
+    plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", " ".join(paragraph)).replace("`", "").replace("*", "").replace('"', "'")
+    if len(plain) > 160:
+        plain = plain[:157].rsplit(" ", 1)[0].rstrip(" .,;:") + "..."
+    return f'---\ndescription: "{plain}"\n---\n\n' + text if plain else text
 
 
 def read(path):
@@ -268,7 +295,7 @@ for page, text in pages.items():
     os.makedirs(os.path.dirname(target), exist_ok=True)
     # Text written here (the reports index, the table of the home page) already has site links.
     text = text if page == "reports.md" else rewrite(text, page) + (NEXT if page == "index.md" else "")
-    open(target, "w", encoding="utf-8").write(text)
+    open(target, "w", encoding="utf-8").write(described(text, page))
 os.makedirs(os.path.join(OUT, "assets"))
 for asset in ("icon.svg", "logo.svg", "logo-dark.svg"):
     shutil.copy(os.path.join(SOURCE, "docs", "assets", asset), os.path.join(OUT, "assets", asset))
@@ -278,7 +305,7 @@ open(os.path.join(OUT, "stylesheets", "brand.css"), "w", encoding="utf-8").write
 open(os.path.join(HERE, "mkdocs.yml"), "w", encoding="utf-8").write(f"""# Written by sync.py; edit it there.
 site_name: FugaxML
 site_url: https://fugaxml.github.io/
-site_description: Fast online machine learning for data streams. A Rust core with a Python API.
+site_description: "{DESCRIPTION}"
 repo_url: {GITHUB}
 repo_name: fugaxml
 edit_uri: ""

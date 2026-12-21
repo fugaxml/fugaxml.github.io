@@ -1,3 +1,7 @@
+---
+description: "research: LoRA whose rank adapts, what to do with the head at a drift, Learning without Forgetting with a frozen teacher, and a drift signal from..."
+---
+
 # Four research questions on online adaptation
 
 Date: 2026-12-10. Scope: four techniques that were on the roadmap as

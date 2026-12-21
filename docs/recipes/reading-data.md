@@ -1,3 +1,7 @@
+---
+description: "Every model reads instances from a stream. A stream can come from a file, from arrays in memory or from a generator; all of them are used in the same way."
+---
+
 # Reading data
 
 Every model reads instances from a stream. A stream can come from a file,

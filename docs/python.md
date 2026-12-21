@@ -1,3 +1,7 @@
+---
+description: "Streams, learners and evaluators, instance by instance or in one call:"
+---
+
 # Python usage
 
 Streams, learners and evaluators, instance by instance or in one call:

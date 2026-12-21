@@ -1,3 +1,7 @@
+---
+description: " New selector AdaptiveModelSelectionClassifier. Every candidate is evaluated on every instance, in parallel across candidates. The candidates are ranked on..."
+---
+
 # automl2: AdaptiveModelSelection (our own online selector) and AutoML for regression
 
 ## Summary

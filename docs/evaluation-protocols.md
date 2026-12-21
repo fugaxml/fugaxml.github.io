@@ -1,3 +1,7 @@
+---
+description: "How a model is tested on a stream changes what its score means. This page covers the three ways FugaxML offers and when each one is the honest one."
+---
+
 # Evaluation protocols: per instance, in blocks, and with delayed labels
 
 How a model is tested on a stream changes what its score means. This page

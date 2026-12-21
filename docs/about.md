@@ -1,3 +1,7 @@
+---
+description: "This project is inspired by CapyMOA and would not exist without it. We reproduce its Python API (schemas, streams, prequential_evaluation, model names and..."
+---
+
 # Acknowledgements and licence
 
 This project is inspired by **[CapyMOA](https://capymoa.org)** and would not

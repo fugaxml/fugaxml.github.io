@@ -1,3 +1,7 @@
+---
+description: "An anomaly detector learns what normal instances look like and gives each new one a score: the higher, the stranger. It does not need labels to learn..."
+---
+
 # Anomaly detection
 
 An anomaly detector learns what normal instances look like and gives each

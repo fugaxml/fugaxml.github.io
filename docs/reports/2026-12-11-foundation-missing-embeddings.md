@@ -1,3 +1,7 @@
+---
+description: "model mask missing values and averages only the positions that hold observed values, against missing='ffill', for classifying series that have gaps. Guide..."
+---
+
 # Missing values in embeddings: the model's mask against forward filling
 
 Date: 2026-12-11. Scope: `model.embed(x, missing="mask")`, which lets the

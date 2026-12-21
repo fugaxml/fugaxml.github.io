@@ -1,3 +1,7 @@
+---
+description: "three tabular streams, against a Hoeffding Tree and an Adaptive Random Forest, and, for regression, on two more against FIMT-DD and an Adaptive Random..."
+---
+
 # Tabular foundation models as online in-context learners
 
 Date: 2026-12-10. Scope: `OnlineInContextLearner` with TabICL and TabPFN on

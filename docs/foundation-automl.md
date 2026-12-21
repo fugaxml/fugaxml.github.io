@@ -1,3 +1,7 @@
+---
+description: "Which encoder? A tree on frozen embeddings, a trainable head, or LoRA? With replay? With a drift detector? FoundationAutoML answers on the stream itself: it..."
+---
+
 # AutoML for foundation models
 
 Which encoder? A tree on frozen embeddings, a trainable head, or LoRA? With

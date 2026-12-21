@@ -1,3 +1,7 @@
+---
+description: "2026-12-09. Code: python/fugaxml/foundation/{continual,adapters,replay}.py. Script and raw results: docs/reports/foundation/bench_adapt.py..."
+---
+
 # Foundation models: online LoRA, replay and drift-aware adaptation
 
 2026-12-09. Code: `python/fugaxml/foundation/{continual,adapters,replay}.py`.

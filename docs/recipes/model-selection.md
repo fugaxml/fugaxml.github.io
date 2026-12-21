@@ -1,3 +1,7 @@
+---
+description: "Which model is best depends on the stream, and can change while it runs. The selectors in fugaxml.automl train several candidates at once and predict with..."
+---
+
 # Choosing a model automatically
 
 Which model is best depends on the stream, and can change while it runs. The
