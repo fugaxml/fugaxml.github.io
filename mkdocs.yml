@@ -56,6 +56,7 @@ nav:
       - included.md
   - Recipes:
       - recipes/reading-data.md
+      - recipes/pipelines.md
       - recipes/model-evaluation.md
       - recipes/saving-loading.md
       - recipes/model-selection.md
