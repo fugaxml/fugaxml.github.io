@@ -11,6 +11,17 @@ entry says what a user can now do; the measurements behind it are in
 
 ## Unreleased
 
+### Added
+
+- `load_timestral`: Mistral AI's Timestral models as encoders and frozen
+  forecasters (report `2026-12-21-foundation-timestral.md`).
+- `statistics=k` in `OnlineTransferLearner`, `OnlineAdapterLearner` and
+  `DriftAwareFoundationLearner`: the mean, deviation, minimum and maximum
+  of `k` pieces of each variable reach the classifier or the head, for
+  tasks where the level of the values matters and the models' scaling
+  removes it (guide `foundation.md`, report
+  `2026-12-21-foundation-statistics.md`).
+
 ## 0.6.0 - 2026-12-21
 
 ### Added

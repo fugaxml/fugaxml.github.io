@@ -11,6 +11,8 @@ repository.
 
 | Date | Report | Contents |
 |---|---|---|
+| 2026-12-21 | [Timestral (Mistral AI) next to the Chronos models](reports/2026-12-21-foundation-timestral.md) | Timestral (Mistral AI; 5, 28 and 209 M parameters) through the benchmarks of the Chronos models: forecasting on hourly series and on irregular sensor readings, classification on PAMAP2 and two UEA datasets |
+| 2026-12-21 | [The level of the values: `statistics` in the foundation learners](reports/2026-12-21-foundation-statistics.md) | `statistics=k` in the foundation learners: the mean, deviation, minimum and maximum of pieces of each variable, which the models' scaling removes, next to the embedding of a frozen model (the recipe of arXiv 2510.26777) and into the head of an adapted one; PAMAP2, against the statistics without a model |
 | 2026-12-11 | [Moving Python loops into the Rust core](reports/2026-12-11-rust-core.md) | Python loops moved into the Rust core (multi-label learners and metrics, file reader, evaluation in blocks): every prediction compared before and after, and the time saved. |
 | 2026-12-11 | [Multi-label learning: classical learners and foundation models](reports/2026-12-11-multilabel.md) | Multi-label learning: binary relevance and classifier chains on five public datasets, a cross-check of the chain against river, and foundation learners on PTB-XL (ECGs, five diagnostic groups). |
 | 2026-12-11 | [Several variables per window in the classification learners](reports/2026-12-11-foundation-variates.md) | Several variables per window in the classification learners: one, three and twelve ECG leads of PTB-XL and two UEA datasets, each variable encoded on its own or jointly; variables of different lengths; adapters in the mixing layers. |
