@@ -73,6 +73,7 @@ nav:
       - foundation-checkpoints.md
       - foundation-automl.md
       - evaluation-protocols.md
+      - streaming-kafka.md
       - multi-label.md
   - Benchmarks: benchmarks.md
   - Project:

@@ -41,7 +41,8 @@ COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": 
           "foundation-tabular.md": "docs/foundation-tabular.md", "decisions.md": "docs/DECISIONS.md",
           "foundation-forecasting.md": "docs/foundation-forecasting.md", "foundation-checkpoints.md": "docs/foundation-checkpoints.md",
           "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md",
-          "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md"}
+          "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md",
+          "streaming-kafka.md": "docs/streaming-kafka.md"}
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
 TUTORIALS = ["binary-classification", "multiclass-classification", "multi-label", "regression", "concept-drift", "anomaly-detection", "clustering"]
 RECIPES = ["reading-data", "pipelines", "model-evaluation", "saving-loading", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
@@ -64,6 +65,7 @@ NAV = """nav:
       - foundation-checkpoints.md
       - foundation-automl.md
       - evaluation-protocols.md
+      - streaming-kafka.md
       - multi-label.md
   - Benchmarks: benchmarks.md
   - Project:
@@ -138,6 +140,7 @@ NEXT = """
 | Stop a learner and continue later | [Saving and resuming](foundation-checkpoints.md) |
 | Let the stream choose the foundation model setup | [AutoML for foundation models](foundation-automl.md) |
 | Evaluate in blocks or with late labels | [Evaluation protocols](evaluation-protocols.md) |
+| Consume readings and labels from Kafka, with recovery | [Readings and labels from Kafka](streaming-kafka.md) |
 | Predict several labels per instance | [Multi-label classification](multi-label.md) |
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |

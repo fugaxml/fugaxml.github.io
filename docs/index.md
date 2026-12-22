@@ -61,6 +61,7 @@ plots. From Rust: `cargo add fugaxml`.
 | Stop a learner and continue later | [Saving and resuming](foundation-checkpoints.md) |
 | Let the stream choose the foundation model setup | [AutoML for foundation models](foundation-automl.md) |
 | Evaluate in blocks or with late labels | [Evaluation protocols](evaluation-protocols.md) |
+| Consume readings and labels from Kafka, with recovery | [Readings and labels from Kafka](streaming-kafka.md) |
 | Predict several labels per instance | [Multi-label classification](multi-label.md) |
 | Know how fast it is | [Benchmarks](benchmarks.md) |
 | Know why it is built this way | [Design decisions](decisions.md) |
