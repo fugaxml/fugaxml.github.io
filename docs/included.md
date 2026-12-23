@@ -17,6 +17,7 @@ evaluation functions.
 | **Concept drift** (on a model's errors) | `ADWIN`, `DDM`, `EDDM`, `RDDM`, `HDDMAverage`, `HDDMWeighted`, `PageHinkley`, `CUSUM`, `GeometricMovingAverage`, `EWMAChart`, `STEPD`, `SEED`, `OPTWIN`, `STUDD` | `fugaxml.drift.detectors` |
 | **Data drift** (on the inputs) | `KolmogorovSmirnov`, `AndersonDarling`, `CramerVonMises`, `ChiSquare`, `PSI`, `Hellinger`, `JensenShannon`, `KLDivergence`, `Wasserstein`, `EnergyDistance`, `MMD`, `D3`, `BNDM` | `fugaxml.drift.detectors` |
 | **Anomaly detection** | `HalfSpaceTrees`, `RobustRandomCutForest`, `StreamingIsolationForest`, `OnlineIsolationForest`, `IForestASD`, `AdaptiveIsolationForest`, `Loda`, `RSHash`, `StreamRHF` | `fugaxml.anomaly` |
+| **Alerts from anomaly scores** | `ConformalScoreCalibrator`, `RollingQuantileCalibrator`, `GaussianTailCalibrator`, `AnomalyLikelihood`, `SPOTProbabilityCalibrator`, `StaticThreshold`, `QuantileThreshold`, `AdaptiveThreshold`, `DynamicThreshold`, `Hysteresis`, `ConsecutiveAnomalies`, `AlertCooldown`, `AnomalyPipeline` (the `\|` operator), `AnomalyEnsemble`, `DriftAdaptiveDetector`, `incident_metrics` | `fugaxml.alerts` |
 | **Clustering** | `Clustream`, `Clustream_with_kmeans`, `Denstream_with_dbscan`, `ClusTree` | `fugaxml.cluster` |
 | **AutoML** | `AutoClass`, `SuccessiveHalvingClassifier`, `BanditClassifier` | `fugaxml.automl` |
 | **AutoML**: additional methods | `AdaptiveModelSelectionClassifier`, `SuccessiveHalvingRegressor`, `BanditRegressor`, `AdaptiveModelSelectionRegressor` | `fugaxml.automl` |

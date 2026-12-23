@@ -61,6 +61,7 @@ nav:
       - recipes/probabilities-and-intervals.md
       - recipes/deep-learning.md
       - recipes/monitoring.md
+      - recipes/anomaly-alerts.md
       - recipes/saving-loading.md
       - recipes/model-selection.md
       - recipes/numpy-arrays.md
