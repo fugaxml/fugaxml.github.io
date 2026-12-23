@@ -59,6 +59,7 @@ nav:
       - recipes/pipelines.md
       - recipes/model-evaluation.md
       - recipes/probabilities-and-intervals.md
+      - recipes/deep-learning.md
       - recipes/saving-loading.md
       - recipes/model-selection.md
       - recipes/numpy-arrays.md
