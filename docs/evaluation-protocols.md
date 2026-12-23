@@ -442,6 +442,12 @@ detector does not see it twice. With `signal="error"` nothing can be known
 before the label, and the detector is fed when it arrives, with the original
 prediction. See [foundation models](foundation.md#drift-aware-adaptation).
 
+### Watching a session
+
+`DelayedLabels(on_metric=...)` reports latencies, label delay, expirations,
+drift and checkpoints to a function of yours as they happen:
+[Watching a model in production](recipes/monitoring.md).
+
 ## Metrics of probabilities
 
 `ClassificationEvaluator` scores the classes predicted. Its `roc_auc` is

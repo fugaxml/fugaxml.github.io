@@ -60,6 +60,7 @@ nav:
       - recipes/model-evaluation.md
       - recipes/probabilities-and-intervals.md
       - recipes/deep-learning.md
+      - recipes/monitoring.md
       - recipes/saving-loading.md
       - recipes/model-selection.md
       - recipes/numpy-arrays.md
@@ -75,6 +76,7 @@ nav:
       - foundation-checkpoints.md
       - foundation-automl.md
       - evaluation-protocols.md
+      - capabilities.md
       - streaming-kafka.md
       - multi-label.md
   - Benchmarks: benchmarks.md

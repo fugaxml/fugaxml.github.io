@@ -40,12 +40,12 @@ SECTIONS = {
 COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": "docs/foundation-custom-models.md",
           "foundation-tabular.md": "docs/foundation-tabular.md", "decisions.md": "docs/DECISIONS.md",
           "foundation-forecasting.md": "docs/foundation-forecasting.md", "foundation-checkpoints.md": "docs/foundation-checkpoints.md",
-          "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md",
+          "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md", "capabilities.md": "docs/capabilities.md",
           "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md",
           "streaming-kafka.md": "docs/streaming-kafka.md"}
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
 TUTORIALS = ["binary-classification", "multiclass-classification", "multi-label", "regression", "concept-drift", "anomaly-detection", "clustering"]
-RECIPES = ["reading-data", "pipelines", "model-evaluation", "probabilities-and-intervals", "deep-learning", "saving-loading", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
+RECIPES = ["reading-data", "pipelines", "model-evaluation", "probabilities-and-intervals", "deep-learning", "monitoring", "saving-loading", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
 COPIED.update({f"getting-started/{name}.md": f"docs/examples/{name}.md" for name in TUTORIALS})
 COPIED.update({f"recipes/{name}.md": f"docs/examples/{name}.md" for name in RECIPES})
 NAV = """nav:
@@ -65,6 +65,7 @@ NAV = """nav:
       - foundation-checkpoints.md
       - foundation-automl.md
       - evaluation-protocols.md
+      - capabilities.md
       - streaming-kafka.md
       - multi-label.md
   - Benchmarks: benchmarks.md
