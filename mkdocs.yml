@@ -59,6 +59,9 @@ nav:
       - recipes/pipelines.md
       - recipes/model-evaluation.md
       - recipes/probabilities-and-intervals.md
+      - recipes/data-sources.md
+      - recipes/feature-engineering.md
+      - recipes/adapters.md
       - recipes/deep-learning.md
       - recipes/monitoring.md
       - recipes/anomaly-alerts.md
@@ -69,6 +72,8 @@ nav:
       - recipes/irregular-readings.md
       - python.md
       - rust.md
+      - javascript.md
+  - Playground: playground.md
   - Foundation models:
       - foundation.md
       - foundation-custom-models.md

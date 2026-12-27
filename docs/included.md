@@ -35,6 +35,11 @@ Every model can be saved and loaded (`save` / `load`, or pickle).
 | Python, NumPy arrays | maximum speed: whole arrays processed in Rust in one call | `fugaxml.HoeffdingTree(n_features, n_classes).prequential(X, y)` |
 | Rust | Rust applications, no Python | `fugaxml::HoeffdingTree::new(...)` |
 
+A part of the library also runs in browsers and Node.js, compiled to
+WebAssembly: see [JavaScript and TypeScript](javascript.md)
+and the [playground](https://fugaxml.github.io/playground/), where models
+learn side by side in the page.
+
 The algorithms follow MOA's reference implementations. Speed, memory and
 accuracy are measured with the benchmarks in this repository (see
 [Results](benchmarks.md)).

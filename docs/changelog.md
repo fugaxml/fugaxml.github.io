@@ -11,8 +11,24 @@ entry says what a user can now do; the measurements behind it are in
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-27
+
 ### Added
 
+- FugaxML runs in browsers and Node.js: `crates/fugaxml-wasm` compiles the
+  Rust core to WebAssembly and builds an npm package (`fugaxml`, not yet on
+  the registry) with JavaScript bindings and TypeScript definitions. 12
+  classifiers, 6 regressors, 3 anomaly detectors, 7 drift detectors and 11
+  generators are built by name (`new Classifier("HoeffdingTree", schema,
+  {grace_period: 50})`); `Stream.drift` joins two streams with a concept
+  drift, `Stream.fromCsv` and `Stream.fromArrays` read your rows, and
+  `Prequential` evaluates in slices. `EvaluationWorker` runs an evaluation
+  in a Web Worker (a worker thread in Node.js). The same stream and
+  parameters give the results of the Python API. Guide:
+  `docs/javascript.md`.
+- A playground in the documentation (`docs/playground.md`): choose a
+  stream or load a CSV file, put a concept drift in it, choose models and
+  their parameters, and compare them as they learn, in the page.
 - `TorchLearner` takes partial labels: a multi-label target may hold -1
   for the labels that are not known. They give no loss and no gradient,
   and a step averages over the known ones. The default binary
@@ -39,6 +55,31 @@ entry says what a user can now do; the measurements behind it are in
 - Measurements on two GPUs, of the losses with learned thresholds, of
   partial labels, target normalisation and forgetting:
   `docs/reports/2026-12-27-deep-learning-0.9.md`.
+- Streams over tables: `PandasStream`, `PolarsStream`, `ArrowStream` (a
+  table, a record batch, or a reader of batches) and `ParquetStream` (a
+  file read in batches, larger than memory). The same data gives the same
+  instances through any of them. The schema is given, or read from the
+  data by naming the target column.
+- `AsyncIterableStream`: a stream over an asynchronous source, for
+  `async for`.
+- One rule for categories that the schema does not declare, in every
+  source and transform: they are missing values (`unknown="missing"`) or
+  an error (`unknown="error"`) when read, and `Imputer`, `OneHotEncoder`
+  and `FeatureHasher` treat them as missing.
+- Transforms: `RobustScaler` (median and quartiles of a window),
+  `MinMaxScaler`, `RollingVariance`, `RollingQuantiles`, `FeatureHasher`
+  (the hashing trick, with the hash and columns of scikit-learn's),
+  `VarianceThreshold` and `SelectKBest` (incremental feature selection:
+  columns left out become missing values; in a `Pipeline` it learns from
+  the labels as they arrive).
+- `fugaxml.adapters`: `RiverClassifier`, `RiverRegressor`,
+  `RiverAnomalyDetector`, `SKLearnClassifier`, `SKLearnRegressor` (any
+  estimator with `partial_fit`), `PySADDetector` and `PyODDetector` (a
+  batch detector refitted on a window). A model of those libraries runs
+  in FugaxML's pipelines, evaluation and alert stages.
+- Guides: `docs/examples/data-sources.md`, `feature-engineering.md` and
+  `adapters.md`. Measurements:
+  `docs/reports/2026-12-27-data-integration.md`.
 
 ### Changed
 
@@ -46,6 +87,8 @@ entry says what a user can now do; the measurements behind it are in
   statistics and the gradient scaler). A checkpoint of 0.8 still loads and
   continues with the same predictions; an older FugaxML refuses a new one
   with a message.
+- `Imputer` now also replaces, in a nominal column, a value that is not
+  one of the categories of the schema (before, only NaN).
 
 ## 0.8.0 - 2026-12-23
 

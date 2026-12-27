@@ -57,9 +57,11 @@ python benchmarks/compare.py --quick                 # short version
 ```
 crates/fugaxml/        core (src/), tests (tests/), benches/, examples/, CLI (src/bin/)
 crates/fugaxml-py/     PyO3 bindings (native module fugaxml._core)
+crates/fugaxml-wasm/   WebAssembly bindings and the npm package (build.sh, npm/, test/)
 python/fugaxml/        Python package: array API and high-level API
 python/tests, python/examples
 benchmarks/                run_one.py, compare.py, README.md, results/<tag>/
 docs/DECISIONS.md
+docs/playground/           the playground of the documentation
 .github/workflows/wheels.yml
 ```

@@ -42,10 +42,10 @@ COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": 
           "foundation-forecasting.md": "docs/foundation-forecasting.md", "foundation-checkpoints.md": "docs/foundation-checkpoints.md",
           "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md", "capabilities.md": "docs/capabilities.md",
           "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md",
-          "streaming-kafka.md": "docs/streaming-kafka.md"}
+          "streaming-kafka.md": "docs/streaming-kafka.md", "javascript.md": "docs/javascript.md", "playground.md": "docs/playground.md"}
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
 TUTORIALS = ["binary-classification", "multiclass-classification", "multi-label", "regression", "concept-drift", "anomaly-detection", "clustering"]
-RECIPES = ["reading-data", "pipelines", "model-evaluation", "probabilities-and-intervals", "deep-learning", "monitoring", "anomaly-alerts", "saving-loading", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
+RECIPES = ["reading-data", "pipelines", "model-evaluation", "probabilities-and-intervals", "data-sources", "feature-engineering", "adapters", "deep-learning", "monitoring", "anomaly-alerts", "saving-loading", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
 COPIED.update({f"getting-started/{name}.md": f"docs/examples/{name}.md" for name in TUTORIALS})
 COPIED.update({f"recipes/{name}.md": f"docs/examples/{name}.md" for name in RECIPES})
 NAV = """nav:
@@ -57,6 +57,8 @@ NAV = """nav:
   - Recipes:
 """ + "".join(f"      - recipes/{name}.md\n" for name in RECIPES) + """      - python.md
       - rust.md
+      - javascript.md
+  - Playground: playground.md
   - Foundation models:
       - foundation.md
       - foundation-custom-models.md
@@ -256,6 +258,12 @@ sources["reports.md"] = "docs/reports/README.md"
 # -- links -----------------------------------------------------------------------------
 by_source = {path: page for page, path in sources.items() if path != "README.md" and not page.endswith("index.md")}
 by_source["docs/reports/README.md"] = "reports.md"
+# The playground is a page of its own, shown in a frame by playground.md: its files are copied as they are, with the
+# JavaScript package it loads (built before this script runs: crates/fugaxml-wasm/build.sh "$PWD/docs/playground/pkg").
+PLAYGROUND = os.path.join(SOURCE, "docs", "playground")
+if not os.path.exists(os.path.join(PLAYGROUND, "pkg", "web", "fugaxml_wasm_bg.wasm")):
+    sys.exit("docs/playground/pkg is not built: run crates/fugaxml-wasm/build.sh \"$PWD/docs/playground/pkg\" in the fugaxml repository")
+by_source["docs/playground/app.html"] = "playground/app.html"
 anchors = {}  # heading slug -> page, for the pages cut from the README
 tops = {slug(names[0]): page for page, (heading, names) in SECTIONS.items() if heading}  # sections that became a page title
 for page, text in pages.items():
@@ -300,6 +308,8 @@ for page, text in pages.items():
     # Text written here (the reports index, the table of the home page) already has site links.
     text = text if page == "reports.md" else rewrite(text, page) + (NEXT if page == "index.md" else "")
     open(target, "w", encoding="utf-8").write(described(text, page))
+# Of the package, only what a browser loads.
+shutil.copytree(PLAYGROUND, os.path.join(OUT, "playground"), ignore=shutil.ignore_patterns("node", "*.cjs", "*.mjs", "*.d.ts", "package.json", "LICENSE", "README.md"))
 os.makedirs(os.path.join(OUT, "assets"))
 for asset in ("icon.svg", "logo.svg", "logo-dark.svg"):
     shutil.copy(os.path.join(SOURCE, "docs", "assets", asset), os.path.join(OUT, "assets", asset))
