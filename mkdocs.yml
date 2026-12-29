@@ -66,6 +66,7 @@ nav:
       - recipes/monitoring.md
       - recipes/anomaly-alerts.md
       - recipes/saving-loading.md
+      - recipes/checkpoints.md
       - recipes/model-selection.md
       - recipes/numpy-arrays.md
       - recipes/sensors-at-different-rates.md
