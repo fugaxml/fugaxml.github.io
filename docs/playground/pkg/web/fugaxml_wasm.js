@@ -208,6 +208,108 @@ export class Classifier {
 if (Symbol.dispose) Classifier.prototype[Symbol.dispose] = Classifier.prototype.free;
 
 /**
+ * An online clusterer of instances without labels. `new Clusterer(name, schema, params)`;
+ * the target of the schema is not used, and a nominal feature counts as the number of its category.
+ */
+export class Clusterer {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ClustererFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_clusterer_free(ptr, 0);
+    }
+    /**
+     * Instances learned.
+     * @returns {number}
+     */
+    get instances() {
+        const ret = wasm.clusterer_instances(this.__wbg_ptr);
+        return ret;
+    }
+    /**
+     * Learns one instance; every value must be a finite number.
+     * @param {Float64Array | number[]} x
+     */
+    learn(x) {
+        const ptr0 = passArrayF64ToWasm0(x, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.clusterer_learn(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * The clusters of the offline step over the micro-clusters; undefined for an algorithm without one.
+     * @returns {Clusters | undefined}
+     */
+    macroClusters() {
+        const ret = wasm.clusterer_macroClusters(this.__wbg_ptr);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+    }
+    /**
+     * The micro-clusters now: empty until the algorithm has seen enough instances.
+     * @returns {Clusters}
+     */
+    microClusters() {
+        const ret = wasm.clusterer_microClusters(this.__wbg_ptr);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+    }
+    /**
+     * @returns {number}
+     */
+    get modelBytes() {
+        const ret = wasm.clusterer_modelBytes(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * @returns {string}
+     */
+    get name() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.clusterer_name(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @param {ClustererName} name
+     * @param {Schema} schema
+     * @param {Params} [params]
+     */
+    constructor(name, schema, params) {
+        _assertClass(schema, Schema);
+        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.clusterer_new(ptr0, len0, schema.__wbg_ptr, isLikeNone(params) ? 0 : addToExternrefTable0(params));
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        this.__wbg_ptr = ret[0];
+        ClustererFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    reset() {
+        wasm.clusterer_reset(this.__wbg_ptr);
+    }
+}
+if (Symbol.dispose) Clusterer.prototype[Symbol.dispose] = Clusterer.prototype.free;
+
+/**
  * A drift detector over a stream of numbers (usually 0 for a right
  * prediction and 1 for a wrong one). `new DriftDetector(name, params)`.
  */
@@ -280,8 +382,10 @@ if (Symbol.dispose) DriftDetector.prototype[Symbol.dispose] = DriftDetector.prot
  * predicted, scored, and then learned. Call `run(n)` again and again; in
  * between, a page can draw `metrics()` and `windows()`.
  *
- * `new Prequential(stream, learner, windowSize, detector)`: the stream and
- * the learner (a Classifier or a Regressor) are consumed. With a
+ * `Prequential.classification(stream, classifier, windowSize, detector)`,
+ * `.regression(stream, regressor, windowSize)`, `.anomaly(stream, detector,
+ * windowSize, anomalyClass)` and `.clustering(stream, clusterer,
+ * windowSize)`: the stream and the learner are consumed. With a drift
  * `detector`, it is fed 1 for each wrong prediction and 0 for each right
  * one, and `drifts()` holds the instances at which it signalled.
  */
@@ -301,6 +405,38 @@ export class Prequential {
     free() {
         const ptr = this.__destroy_into_raw();
         wasm.__wbg_prequential_free(ptr, 0);
+    }
+    /**
+     * Evaluates an anomaly detector on a stream with classes: each
+     * instance is scored and then learned, and the scores are compared
+     * with whether the instance was of the class `anomalyClass` (its
+     * index; the last class by default). The labels are never shown to the
+     * detector. Every score is kept until the end, 12 bytes an instance.
+     * @param {Stream} stream
+     * @param {AnomalyDetector} detector
+     * @param {number | null} [window_size]
+     * @param {number | null} [anomaly_class]
+     * @returns {Prequential}
+     */
+    static anomaly(stream, detector, window_size, anomaly_class) {
+        const val3 = +(isLikeNone(window_size) ? Number.MAX_SAFE_INTEGER : (window_size) >>> 0);
+        const val4 = +(isLikeNone(anomaly_class) ? Number.MAX_SAFE_INTEGER : (anomaly_class) >>> 0);
+        let ptr0, ptr1;
+        try {
+            _assertClass(stream, Stream);
+            ptr0 = stream.__destroy_into_raw();
+            _assertClass(detector, AnomalyDetector);
+            ptr1 = detector.__destroy_into_raw();
+        } catch (e) {
+            if (ptr1) wasm.__wbg_anomalydetector_free(ptr1, 1);
+            if (ptr0) wasm.__wbg_stream_free(ptr0, 1);
+            throw e;
+        }
+        const ret = wasm.prequential_anomaly(ptr0, ptr1, val3, val4);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return Prequential.__wrap(ret[0]);
     }
     /**
      * Evaluates a classifier.
@@ -335,6 +471,34 @@ export class Prequential {
         return Prequential.__wrap(ret[0]);
     }
     /**
+     * Evaluates a clusterer: each window of instances is learned, and then
+     * measured against the micro-clusters at its end (`metrics()`). An
+     * instance with a missing value is neither learned nor measured.
+     * @param {Stream} stream
+     * @param {Clusterer} clusterer
+     * @param {number | null} [window_size]
+     * @returns {Prequential}
+     */
+    static clustering(stream, clusterer, window_size) {
+        const val3 = +(isLikeNone(window_size) ? Number.MAX_SAFE_INTEGER : (window_size) >>> 0);
+        let ptr0, ptr1;
+        try {
+            _assertClass(stream, Stream);
+            ptr0 = stream.__destroy_into_raw();
+            _assertClass(clusterer, Clusterer);
+            ptr1 = clusterer.__destroy_into_raw();
+        } catch (e) {
+            if (ptr1) wasm.__wbg_clusterer_free(ptr1, 1);
+            if (ptr0) wasm.__wbg_stream_free(ptr0, 1);
+            throw e;
+        }
+        const ret = wasm.prequential_clustering(ptr0, ptr1, val3);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return Prequential.__wrap(ret[0]);
+    }
+    /**
      * The instances (counted from 1) at which the detector signalled a drift.
      * @returns {Float64Array}
      */
@@ -356,8 +520,11 @@ export class Prequential {
      * Over everything so far. Classification: `accuracy`, `kappa`,
      * `kappaTemporal`, `kappaM`, `macroF1`, `macroPrecision` and
      * `macroRecall`, all in percent as in the Python API. Regression:
-     * `mae`, `rmse`, `r2`. A metric that is not defined yet is null.
-     * @returns {ClassificationMetrics | RegressionMetrics}
+     * `mae`, `rmse`, `r2`. Anomaly detection: `auc` (0 to 1) and
+     * `anomalies`. Clustering: `microClusters`, `macroClusters`, `ssq` and
+     * `purity` over the windows completed. A metric that is not defined
+     * yet is null.
+     * @returns {ClassificationMetrics | RegressionMetrics | AnomalyMetrics | ClusteringMetrics}
      */
     metrics() {
         const ret = wasm.prequential_metrics(this.__wbg_ptr);
@@ -411,8 +578,10 @@ export class Prequential {
         return ret >>> 0;
     }
     /**
-     * One value for each window of `windowSize` instances completed:
-     * the accuracy in percent (classification) or the RMSE (regression) inside it.
+     * One value for each window of `windowSize` instances completed: the
+     * accuracy in percent (classification), the RMSE (regression), the AUC
+     * (anomaly detection) or the mean squared distance to the nearest
+     * micro-cluster (clustering) inside it; NaN where it is not defined.
      * @returns {Float64Array}
      */
     windows() {
@@ -791,6 +960,29 @@ export class Stream {
         return takeFromExternrefTable0(ret[0]);
     }
     /**
+     * `stream` with one class made rare: an instance of the class with
+     * index `classIndex` is kept with probability `keep`, the others
+     * always. For anomaly detection on a stream with classes. The stream
+     * given is consumed.
+     * @param {Stream} stream
+     * @param {number} class_index
+     * @param {number} keep
+     * @param {number | null} [seed]
+     * @returns {Stream}
+     */
+    static rare(stream, class_index, keep, seed) {
+        const val2 = +class_index;
+        const val3 = +keep;
+        const val4 = +(isLikeNone(seed) ? 0 : seed);
+        _assertClass(stream, Stream);
+        var ptr0 = stream.__destroy_into_raw();
+        const ret = wasm.stream_rare(ptr0, val2, val3, !isLikeNone(seed), val4);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return Stream.__wrap(ret[0]);
+    }
+    /**
      * Back to the first instance: the same sequence again.
      */
     restart() {
@@ -803,11 +995,41 @@ export class Stream {
         const ret = wasm.stream_schema(this.__wbg_ptr);
         return Schema.__wrap(ret);
     }
+    /**
+     * `stream` seen through a transform (a name of `catalog().transforms`):
+     * each row updates the transform and comes out changed, so a learner
+     * predicts and learns from the same representation. `OneHotEncoder`
+     * changes the columns (`column=category`, all numeric): build the
+     * learner with the `schema` of the new stream. The stream given is
+     * consumed; call it again on the result for a second transform.
+     * @param {Stream} stream
+     * @param {TransformName} name
+     * @param {Params} [params]
+     * @returns {Stream}
+     */
+    static transformed(stream, name, params) {
+        let ptr0, ptr1, len1;
+        try {
+            _assertClass(stream, Stream);
+            ptr0 = stream.__destroy_into_raw();
+            ptr1 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) wasm.__wbg_stream_free(ptr0, 1);
+            throw e;
+        }
+        const ret = wasm.stream_transformed(ptr0, ptr1, len1, isLikeNone(params) ? 0 : addToExternrefTable0(params));
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return Stream.__wrap(ret[0]);
+    }
 }
 if (Symbol.dispose) Stream.prototype[Symbol.dispose] = Stream.prototype.free;
 
 /**
- * The names that can be built: `classifiers`, `regressors`, `anomalyDetectors`, `driftDetectors`, `generators`.
+ * The names that can be built: `classifiers`, `regressors`, `anomalyDetectors`, `clusterers`, `driftDetectors`, `transforms`, `generators`.
  * @returns {Catalog}
  */
 export function catalog() {
@@ -819,7 +1041,8 @@ export function catalog() {
 }
 
 /**
- * The parameters of a name of `catalog()` with their default values.
+ * The parameters of a name of `catalog()` with their default values. `NoChange` and `StochasticGradientTree` are
+ * a classifier and a regressor: both have the same parameters.
  * @param {string} name
  * @returns {Params}
  */
@@ -932,6 +1155,9 @@ const AnomalyDetectorFinalization = (typeof FinalizationRegistry === 'undefined'
 const ClassifierFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_classifier_free(ptr, 1));
+const ClustererFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_clusterer_free(ptr, 1));
 const DriftDetectorFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_driftdetector_free(ptr, 1));

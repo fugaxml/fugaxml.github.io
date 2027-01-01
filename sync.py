@@ -42,10 +42,15 @@ COPIED = {"foundation.md": "docs/foundation.md", "foundation-custom-models.md": 
           "foundation-forecasting.md": "docs/foundation-forecasting.md", "foundation-checkpoints.md": "docs/foundation-checkpoints.md",
           "foundation-automl.md": "docs/foundation-automl.md", "evaluation-protocols.md": "docs/evaluation-protocols.md", "capabilities.md": "docs/capabilities.md",
           "multi-label.md": "docs/multi-label.md", "changelog.md": "CHANGELOG.md",
-          "streaming-kafka.md": "docs/streaming-kafka.md", "javascript.md": "docs/javascript.md", "playground.md": "docs/playground.md"}
+          "streaming-kafka.md": "docs/streaming-kafka.md", "javascript.md": "docs/javascript.md", "playground.md": "docs/playground.md",
+          "stability.md": "docs/stability.md", "memory.md": "docs/memory.md", "reproducibility.md": "docs/reproducibility.md"}
+# The Python API reference (docs/api, written from the docstrings): one page per module.
+API = sorted(name for name in os.listdir(os.path.join(SOURCE, "docs", "api")) if name.endswith(".md") and name != "README.md")
+COPIED["api/index.md"] = "docs/api/README.md"
+COPIED.update({f"api/{name}": f"docs/api/{name}" for name in API})
 # The example pages of docs/examples (written with their real output by its run.py), by menu section.
 TUTORIALS = ["binary-classification", "multiclass-classification", "multi-label", "regression", "concept-drift", "anomaly-detection", "clustering"]
-RECIPES = ["reading-data", "pipelines", "model-evaluation", "probabilities-and-intervals", "data-sources", "feature-engineering", "adapters", "deep-learning", "monitoring", "anomaly-alerts", "saving-loading", "checkpoints", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings"]
+RECIPES = ["reading-data", "datasets", "pipelines", "model-evaluation", "probabilities-and-intervals", "data-sources", "feature-engineering", "adapters", "deep-learning", "monitoring", "anomaly-alerts", "saving-loading", "checkpoints", "model-selection", "numpy-arrays", "sensors-at-different-rates", "irregular-readings", "migrating-from-river", "migrating-from-capymoa"]
 COPIED.update({f"getting-started/{name}.md": f"docs/examples/{name}.md" for name in TUTORIALS})
 COPIED.update({f"recipes/{name}.md": f"docs/examples/{name}.md" for name in RECIPES})
 NAV = """nav:
@@ -70,8 +75,13 @@ NAV = """nav:
       - capabilities.md
       - streaming-kafka.md
       - multi-label.md
-  - Benchmarks: benchmarks.md
+  - API reference:
+      - api/index.md
+""" + "".join(f"      - api/{name}\n" for name in API) + """  - Benchmarks: benchmarks.md
   - Project:
+      - stability.md
+      - memory.md
+      - reproducibility.md
       - building.md
       - changelog.md
       - decisions.md
@@ -298,7 +308,8 @@ def rewrite(text, page):
         kind = "tree" if os.path.isdir(os.path.join(SOURCE, inside)) else "blob"
         return f"{label}({GITHUB}/{kind}/main/{inside}{anchor})"
 
-    return re.sub(r"(\[[^\]\n]*\])\(([^)#\s]*)(#[^)\s]*)?\)", link, text)
+    # A label may be broken over two lines.
+    return re.sub(r"(\[[^\]\n]*(?:\n[^\]\n]*)?\])\(([^)#\s]*)(#[^)\s]*)?\)", link, text)
 
 
 shutil.rmtree(OUT, ignore_errors=True)

@@ -56,6 +56,7 @@ nav:
       - included.md
   - Recipes:
       - recipes/reading-data.md
+      - recipes/datasets.md
       - recipes/pipelines.md
       - recipes/model-evaluation.md
       - recipes/probabilities-and-intervals.md
@@ -71,6 +72,8 @@ nav:
       - recipes/numpy-arrays.md
       - recipes/sensors-at-different-rates.md
       - recipes/irregular-readings.md
+      - recipes/migrating-from-river.md
+      - recipes/migrating-from-capymoa.md
       - python.md
       - rust.md
       - javascript.md
@@ -86,8 +89,43 @@ nav:
       - capabilities.md
       - streaming-kafka.md
       - multi-label.md
+  - API reference:
+      - api/index.md
+      - api/fugaxml.adapters.md
+      - api/fugaxml.alerts.md
+      - api/fugaxml.anomaly.md
+      - api/fugaxml.automl.md
+      - api/fugaxml.checkpoints.md
+      - api/fugaxml.classifier.md
+      - api/fugaxml.cluster.md
+      - api/fugaxml.core.md
+      - api/fugaxml.deep.md
+      - api/fugaxml.drift.data_drift.md
+      - api/fugaxml.drift.detectors.md
+      - api/fugaxml.drift.md
+      - api/fugaxml.evaluation.md
+      - api/fugaxml.evaluation.results.md
+      - api/fugaxml.evaluation.visualization.md
+      - api/fugaxml.foundation.adapters.md
+      - api/fugaxml.foundation.automl.md
+      - api/fugaxml.foundation.continual.md
+      - api/fugaxml.foundation.forecasting.md
+      - api/fugaxml.foundation.loaders.md
+      - api/fugaxml.foundation.md
+      - api/fugaxml.foundation.replay.md
+      - api/fugaxml.foundation.tabular.md
+      - api/fugaxml.md
+      - api/fugaxml.multilabel.md
+      - api/fugaxml.preprocessing.md
+      - api/fugaxml.regressor.md
+      - api/fugaxml.stream.drift.md
+      - api/fugaxml.stream.generator.md
+      - api/fugaxml.stream.md
   - Benchmarks: benchmarks.md
   - Project:
+      - stability.md
+      - memory.md
+      - reproducibility.md
       - building.md
       - changelog.md
       - decisions.md
